@@ -1,0 +1,61 @@
+export type Equipment = 'poids_du_corps' | 'halteres' | 'elastique' | 'barre' | 'machine' | 'lest';
+export type Level = 'debutant' | 'intermediaire' | 'confirme';
+export type AgeBand = '18-29' | '30-39' | '40-49' | '50-59' | '60+';
+export type LoadMode =
+  | 'reps_seules'
+  | 'charge_par_main'
+  | 'charge_totale'
+  | 'lest_ajoute'
+  | 'assistance'
+  | 'duree';
+
+export interface Exercise {
+  id: string;
+  nom: string;
+  muscles: string[];
+  equipment: Equipment;
+  loadMode: LoadMode;
+  unilateral: boolean;
+  videoUrl?: string;
+  consignes: string[];
+  erreurs: string[];
+  variantes: {
+    plusFacile?: string[];
+    plusDifficile?: string[];
+    confortArticulaire?: string[];
+    sansImpact?: string[];
+  };
+  mouvement: string;
+  impact: 'faible' | 'eleve';
+}
+export interface SetLog {
+  reps?: number;
+  chargeKg?: number;
+  dureeS?: number;
+  rpe?: number;
+  cote?: 'G' | 'D';
+  done: boolean;
+}
+export interface SessionTemplateItem {
+  exerciseId: string;
+  series: number;
+  repsMin: number;
+  repsMax: number;
+  reposS: number;
+  bloc?: 'superset' | 'circuit' | 'finisher';
+}
+export interface Profile {
+  anneeNaissance: number;
+  level: Level;
+  materiel: Equipment[];
+  seancesParSemaine: number;
+  reglageAge: 'auto' | 'plus_doux' | 'standard' | 'plus_intense';
+  theme: 'clair' | 'sombre' | 'auto';
+}
+export interface WorkoutSession {
+  id: string;
+  date: string;
+  templateId?: string;
+  items: { exerciseId: string; sets: SetLog[]; note?: string }[];
+  finished: boolean;
+}

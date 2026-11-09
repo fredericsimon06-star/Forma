@@ -1,0 +1,51 @@
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/inter';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-fond: 245 240 232;
+  --c-carte: 255 253 249;
+  --c-texte: 23 32 42;
+  --c-accent: 15 107 92;
+  --c-secondaire: 255 107 74;
+  --c-succes: 46 158 107;
+  --c-alerte: 229 161 0;
+  --taille-texte: 100%;
+}
+.dark {
+  --c-fond: 18 22 28;
+  --c-carte: 27 33 41;
+  --c-texte: 236 232 224;
+  --c-accent: 62 189 168;
+  --c-secondaire: 255 139 112;
+  --c-succes: 84 196 144;
+  --c-alerte: 245 191 56;
+}
+html {
+  font-size: var(--taille-texte);
+}
+body {
+  @apply bg-fond font-texte text-texte antialiased;
+  margin: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+h1,
+h2,
+h3 {
+  @apply font-titre;
+  font-variant-numeric: tabular-nums;
+}
+.btn-principal {
+  @apply flex min-h-12 w-full items-center justify-center rounded-forma bg-accent px-4 font-titre font-bold text-fond transition-colors duration-200;
+}
+.carte {
+  @apply rounded-forma bg-carte p-4 shadow-sm;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
