@@ -110,4 +110,42 @@ export const fr = {
     },
     erreurEnregistrement: 'Impossible d’enregistrer ton profil. Réessaie dans un instant.',
   },
+  adaptation: {
+    badge: 'Adaptée à ton profil',
+    standard: 'Séance standard, aucune adaptation nécessaire.',
+    reglages: {
+      auto: 'automatique',
+      plus_doux: 'plus doux',
+      standard: 'standard',
+      plus_intense: 'plus intense',
+    },
+    zones: {
+      epaules: 'épaules',
+      dos: 'dos',
+      genoux: 'genoux',
+      hanches: 'hanches',
+      coudes: 'coudes',
+      poignets: 'poignets',
+      chevilles: 'chevilles',
+    },
+    explications: {
+      reglage_manuel: (reglage: string) => `Réglage d’adaptation ${reglage}`,
+      assouplissement_ressenti: 'Séance assouplie après tes derniers ressentis',
+      series_plafonnees: 'Nombre de séries ajusté à ton niveau',
+      echauffement_allonge: (min: number) => `Échauffement allongé (${min} min)`,
+      mobilite: (zones: string) => `Mobilité : ${zones}`,
+      repos_plus: (s: number) => `Repos +${s} s`,
+      volume_reduit: (pourcent: number) => `Volume −${pourcent} %`,
+      variante_confort: (nom: string) => `Variante confort articulaire : ${nom}`,
+      variante_sans_impact: (nom: string) => `Variante sans impact : ${nom}`,
+      variante_zone_gene: (zone: string, nom: string) => `Alternative pour ménager ${zone} : ${nom}`,
+      sans_alternative: (nom: string) => `Aucune alternative sans impact disponible pour ${nom}`,
+      equilibre_ajoute: (nom: string) => `Exercice d’équilibre ajouté : ${nom}`,
+      seance_raccourcie: (n: number) =>
+        `Séance raccourcie (${n} exercice${n > 1 ? 's' : ''} accessoire${n > 1 ? 's' : ''} en moins)`,
+      recuperation: (h: number) => `${h} h minimum entre deux séances sollicitant les mêmes muscles`,
+      conseil_professionnel: (zone: string) =>
+        `Gêne répétée (${zone}) : pense à en parler à un professionnel de santé. Ceci est une suggestion de confort, pas un avis médical.`,
+    },
+  },
 } as const;

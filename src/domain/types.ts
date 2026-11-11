@@ -4,6 +4,8 @@ export type AgeBand = '18-29' | '30-39' | '40-49' | '50-59' | '60+';
 export type Objectif = 'prise_de_muscle' | 'seche' | 'force' | 'remise_en_forme';
 export type Accessoire = 'barre_traction' | 'banc';
 export type DureeMin = 30 | 45 | 60 | 75;
+export type ZoneGene = 'epaules' | 'dos' | 'genoux' | 'hanches' | 'coudes' | 'poignets' | 'chevilles';
+export type Ressenti = 'trop_facile' | 'bien' | 'trop_dur';
 export type LoadMode =
   | 'reps_seules'
   | 'charge_par_main'

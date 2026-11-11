@@ -23,4 +23,10 @@ Vite + React 18 + TypeScript strict + Tailwind ; React Router ; Zustand ; Dexie 
 À chaque jalon : lint + typecheck + tests, corriger, commit. Ne pas passer au suivant si les tests échouent. Relire ce fichier à chaque jalon.
 
 ## Jalons
-1 Socle ✅ · 2 Onboarding ✅ · 3 Domaine (progression, adaptation, 1RM, volume) · 4 Exercices + programmes · 5 Accueil + séance mixte · 6 Progression/export · 7 Nutrition · 8 Réglages/RGPD/a11y/Lighthouse · 9 E2E Playwright · 10 (optionnel) Supabase
+1 Socle ✅ · 2 Onboarding ✅ · 3 Domaine ✅ (progression, adaptation, 1RM, volume) · 4 Exercices + programmes · 5 Accueil + séance mixte · 6 Progression/export · 7 Nutrition · 8 Réglages/RGPD/a11y/Lighthouse · 9 E2E Playwright · 10 (optionnel) Supabase
+
+## Domaine (jalon 3) — à relire avant les jalons 4 et 5
+- `src/data/config-adaptation.json` : toutes les valeurs d'adaptation (échauffement, repos, volume, deload, paliers, seuils de ressenti…), validées par zod au chargement (`domain/config.ts`). On les change sans toucher au code.
+- `domain/adaptation.ts` : `adapterSeance(profil, modèle, catalogue, contexte)` → séance adaptée + `explications` structurées (codes, sans texte). Les textes français sont dans `i18n/explications.ts`.
+- `domain/progression.ts` : `proposerProgression` (double progression). `domain/rm.ts` (Epley), `domain/volume.ts`, `domain/ressenti.ts`.
+- Conventions pour le seed du jalon 4 : `mouvement` ∈ squat, charniere, fente, poussee_horizontale, poussee_verticale, tirage_horizontal, tirage_vertical, gainage, equilibre… ; `muscles` ∈ pectoraux, dos, epaules, biceps, triceps, avant_bras, quadriceps, ischios, fessiers, mollets, abdos, lombaires.
