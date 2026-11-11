@@ -9,6 +9,10 @@ const base = (annee: number): Profile => ({
   seancesParSemaine: 3,
   reglageAge: 'auto',
   theme: 'auto',
+  objectif: 'remise_en_forme',
+  accessoires: [],
+  dureeMin: 45,
+  parqAlerte: false,
 });
 
 describe('profileRepository (local)', () => {

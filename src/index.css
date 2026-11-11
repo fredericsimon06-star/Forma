@@ -49,3 +49,10 @@ h3 {
     animation-duration: 0.01ms !important;
   }
 }
+
+.btn-secondaire {
+  @apply flex min-h-12 w-full items-center justify-center rounded-forma border border-texte/20 bg-carte px-4 font-titre font-bold transition-colors duration-200;
+}
+.btn-principal:disabled {
+  opacity: 0.5;
+}

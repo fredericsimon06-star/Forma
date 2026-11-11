@@ -10,5 +10,10 @@ Injection/XSS via contenus saisis ; fuite de données de santé ; scripts tiers 
 - Suppression totale des données (`FormaDB.effacerTout`, testée).
 - Dépendances figées, `npm audit` sans vulnérabilité haute.
 
+## Onboarding (jalon 2)
+- Les moins de 18 ans sont refusés sans aucune écriture locale (testé). Données de santé : un seul booléen conservé, le détail des réponses n'est jamais stocké.
+- Entrées validées avec zod avant enregistrement ; l'année de naissance est la seule donnée d'âge conservée.
+
 ## Limites connues / à venir
+- Le contrôle d'âge repose sur la déclaration de l'utilisateur et peut être contourné (changer l'année, ou choisir « Passer »). C'est inhérent à une app sans compte et local-first.
 Validation zod des entrées, export/import, pages Confidentialité et Mentions légales (jalon 8) ; RLS et tests d'isolation (phase 2).
