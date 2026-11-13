@@ -72,7 +72,6 @@ export const fr = {
       anneeAide: 'Seule l’année est utilisée, jamais la date complète.',
       anneeErreur: 'Saisis une année valide, par exemple 1988.',
       frequence: 'Séances par semaine',
-      seances: (n: number) => `${n} séances`,
       duree: 'Durée d’une séance',
       minutes: (n: number) => `${n} min`,
     },

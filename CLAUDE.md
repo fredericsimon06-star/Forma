@@ -30,3 +30,10 @@ Vite + React 18 + TypeScript strict + Tailwind ; React Router ; Zustand ; Dexie 
 - `domain/adaptation.ts` : `adapterSeance(profil, modèle, catalogue, contexte)` → séance adaptée + `explications` structurées (codes, sans texte). Les textes français sont dans `i18n/explications.ts`.
 - `domain/progression.ts` : `proposerProgression` (double progression). `domain/rm.ts` (Epley), `domain/volume.ts`, `domain/ressenti.ts`.
 - Conventions pour le seed du jalon 4 : `mouvement` ∈ squat, charniere, fente, poussee_horizontale, poussee_verticale, tirage_horizontal, tirage_vertical, gainage, equilibre… ; `muscles` ∈ pectoraux, dos, epaules, biceps, triceps, avant_bras, quadriceps, ischios, fessiers, mollets, abdos, lombaires.
+
+## Identité visuelle (révisée après le jalon 3)
+Look « sport éditorial » demandé par l'utilisateur, qui remplace la palette chaleureuse de la spec initiale.
+- Couleurs en variables CSS (`src/index.css`, thème clair et sombre) : encre `#0E1A16`, vert fluo « volt » `#D4FF3A`, vert profond `#0B5D4F` (accent en clair), fond `#F2F0EA`. Bouton principal = encre + volt en clair, volt + encre en sombre. Texte d'erreur = `danger`, jamais `secondaire` (contraste insuffisant).
+- Typographies auto-hébergées : Barlow Condensed (titres, chiffres, boutons ; h1 en italique majuscule) et Inter (texte). Manrope n'est plus utilisée.
+- Composants : `.hero` (bandeau encre à diagonales), `.slash`, `.carte`, `.btn-principal`, `.btn-secondaire`, `ui/Choix.tsx` (cartes à cocher), `ui/TabBar.tsx` (barre flottante), `ui/Icones.tsx` (icônes linéaires originales).
+- Garder : zones tactiles ≥ 48 px, contraste AA, `prefers-reduced-motion`, mode sombre complet.

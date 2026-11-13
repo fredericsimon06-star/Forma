@@ -20,7 +20,7 @@ export interface EtapeProps {
   maj: (patch: Partial<Brouillon>) => void;
 }
 
-const titre = 'mb-4 text-2xl font-extrabold';
+const titre = 'mb-5 text-4xl';
 
 export function EtapeObjectif({ b, maj }: EtapeProps) {
   const t = fr.onboarding.objectif;
@@ -92,7 +92,7 @@ export function EtapeProfil({ b, maj }: EtapeProps) {
     <section>
       <h1 className={titre}>{t.titre}</h1>
       <div className="mb-4">
-        <label htmlFor="annee" className="mb-1 block font-titre font-bold">
+        <label htmlFor="annee" className="mb-1 block font-titre text-lg font-bold uppercase tracking-wide">
           {t.annee}
         </label>
         <input
@@ -108,13 +108,13 @@ export function EtapeProfil({ b, maj }: EtapeProps) {
             const v = e.target.value.replace(/\D/g, '');
             maj({ anneeNaissance: v === '' ? undefined : Number(v) });
           }}
-          className="min-h-12 w-full rounded-forma border border-texte/20 bg-carte px-4 text-lg"
+          className="min-h-14 w-full rounded-forma border-2 border-texte/15 bg-carte px-4 font-titre text-3xl font-bold tracking-wide"
         />
         <p id="annee-aide" className="mt-1 text-sm text-texte/70">
           {t.anneeAide}
         </p>
         {erreur && (
-          <p role="alert" className="mt-1 text-sm font-bold text-secondaire">
+          <p role="alert" className="mt-1 text-sm font-bold text-danger">
             {t.anneeErreur}
           </p>
         )}
@@ -123,10 +123,10 @@ export function EtapeProfil({ b, maj }: EtapeProps) {
         legende={t.frequence}
         legendeVisible
         nom="frequence"
-        colonnes={3}
+        colonnes={5}
         valeur={b.seancesParSemaine}
         onChange={(seancesParSemaine) => maj({ seancesParSemaine })}
-        options={SEANCES.map((n) => ({ valeur: n, label: t.seances(n) }))}
+        options={SEANCES.map((n) => ({ valeur: n, label: String(n) }))}
       />
       <ChoixUnique
         legende={t.duree}
@@ -184,16 +184,18 @@ export function Recapitulatif({ b }: { b: Brouillon }) {
   return (
     <section>
       <h1 className={titre}>{t.titre}</h1>
-      <div className="carte mb-4 border-2 border-accent">
-        <h2 className="text-sm font-bold uppercase tracking-wide text-accent">{t.programme}</h2>
-        <p className="font-titre text-xl font-extrabold">{fr.nomsProgrammes[programmeRecommande(b)]}</p>
-        <p className="text-sm text-texte/70">{t.programmeAide}</p>
+      <div className="hero mb-4">
+        <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-volt">{t.programme}</h2>
+        <p className="mt-1 font-titre text-4xl font-extrabold italic uppercase leading-none">
+          {fr.nomsProgrammes[programmeRecommande(b)]}
+        </p>
+        <p className="mt-2 text-sm text-sur-encre/80">{t.programmeAide}</p>
       </div>
       <dl className="carte mb-4 grid gap-2">
         {lignes.map(([k, v]) => (
           <div key={k}>
-            <dt className="text-sm text-texte/70">{k}</dt>
-            <dd className="font-bold">{v}</dd>
+            <dt className="font-titre text-sm font-bold uppercase tracking-[0.15em] text-texte/70">{k}</dt>
+            <dd className="font-titre text-xl font-bold uppercase tracking-wide">{v}</dd>
           </div>
         ))}
       </dl>

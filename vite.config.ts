@@ -22,7 +22,7 @@ export default defineConfig({
       includeAssets: ['icon.svg'],
       manifest: {
         name: 'FORMA', short_name: 'FORMA', lang: 'fr', start_url: '/', scope: '/', display: 'standalone',
-        background_color: '#F5F0E8', theme_color: '#0F6B5C',
+        background_color: '#F2F0EA', theme_color: '#0E1A16',
         description: 'Suivi de musculation et de nutrition, gratuit et hors ligne.',
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },

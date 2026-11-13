@@ -1,16 +1,19 @@
 /** @type {import('tailwindcss').Config} */
+const c = (nom) => `rgb(var(--c-${nom}) / <alpha-value>)`;
 export default {
   darkMode: 'class',
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        fond: 'rgb(var(--c-fond) / <alpha-value>)', carte: 'rgb(var(--c-carte) / <alpha-value>)',
-        texte: 'rgb(var(--c-texte) / <alpha-value>)', accent: 'rgb(var(--c-accent) / <alpha-value>)',
-        secondaire: 'rgb(var(--c-secondaire) / <alpha-value>)', succes: 'rgb(var(--c-succes) / <alpha-value>)',
-        alerte: 'rgb(var(--c-alerte) / <alpha-value>)',
+        fond: c('fond'), carte: c('carte'), texte: c('texte'), encre: c('encre'), 'sur-encre': c('sur-encre'),
+        accent: c('accent'), bouton: c('bouton'), 'bouton-texte': c('bouton-texte'), volt: c('volt'),
+        secondaire: c('secondaire'), danger: c('danger'), succes: c('succes'), alerte: c('alerte'),
       },
-      fontFamily: { titre: ['"Manrope Variable"', 'system-ui', 'sans-serif'], texte: ['"Inter Variable"', 'system-ui', 'sans-serif'] },
+      fontFamily: {
+        titre: ['"Barlow Condensed"', '"Arial Narrow"', 'system-ui', 'sans-serif'],
+        texte: ['"Inter Variable"', 'system-ui', 'sans-serif'],
+      },
       borderRadius: { forma: '16px' },
       transitionDuration: { 200: '200ms' },
     },

@@ -29,3 +29,10 @@
 - **Volume** : le poids du corps seul compte en répétitions (tonnage 0) ; le lesté et l'assisté utilisent le poids de corps s'il est connu.
 - **Explications** : le domaine renvoie des codes structurés ; les textes français sont dans `i18n/explications.ts` (aucun texte en dur dans le domaine).
 - **Ressenti** : assouplir si « Trop dur » apparaît au moins 2 fois dans les 3 dernières séances. Alerte santé si une zone est signalée au moins 3 fois (l'appelant choisit la période de référence). Les zones de gêne sont reliées aux muscles par une table modifiable dans le JSON (approximative).
+
+## Identité visuelle sportive (entre les jalons 3 et 4)
+- **Changement de direction** : la spec demandait un style chaleureux et lumineux, « pas de noir/rouge salle de sport ». À la demande de l'utilisateur, l'interface devient plus sportive : encre très sombre, vert fluo (volt) et titres condensés en italique. Le rouge reste exclu ; l'orange corail n'est gardé que comme couleur secondaire.
+- **Polices** : Barlow Condensed (licence OFL) remplace Manrope ; seules les graisses 700 et 800 (latin) sont embarquées.
+- **Contraste** : en mode clair le volt est illisible sur fond crème ; le bouton principal et les choix sélectionnés y sont donc encre avec texte volt, et inversement en mode sombre. Le volt sert de texte seulement sur fond encre.
+- **Onboarding** : numéro d'étape en grand (le texte « Étape n sur 5 » reste lu par les lecteurs d'écran), progression en 5 segments inclinés, pied de page opaque collant, choix du nombre de séances par chiffres seuls dans un groupe nommé « Séances par semaine ».
+- **Icône de l'app et couleurs de la PWA** mises à jour (encre et volt).

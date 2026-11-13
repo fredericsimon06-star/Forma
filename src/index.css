@@ -1,58 +1,103 @@
-@import '@fontsource-variable/manrope';
 @import '@fontsource-variable/inter';
+@import '@fontsource/barlow-condensed/latin-700.css';
+@import '@fontsource/barlow-condensed/latin-800.css';
+@import '@fontsource/barlow-condensed/latin-800-italic.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Identité « sport éditorial » : encre sombre + vert fluo (volt) + vert profond, titres condensés en italique. */
 :root {
-  --c-fond: 245 240 232;
-  --c-carte: 255 253 249;
-  --c-texte: 23 32 42;
-  --c-accent: 15 107 92;
-  --c-secondaire: 255 107 74;
-  --c-succes: 46 158 107;
+  --c-fond: 242 240 234;
+  --c-carte: 255 255 255;
+  --c-texte: 14 26 22;
+  --c-encre: 14 26 22;
+  --c-sur-encre: 245 247 240;
+  --c-accent: 11 93 79;
+  --c-bouton: 14 26 22;
+  --c-bouton-texte: 212 255 58;
+  --c-volt: 212 255 58;
+  --c-secondaire: 255 90 54;
+  --c-danger: 192 40 15;
+  --c-succes: 22 138 86;
   --c-alerte: 229 161 0;
   --taille-texte: 100%;
 }
 .dark {
-  --c-fond: 18 22 28;
-  --c-carte: 27 33 41;
-  --c-texte: 236 232 224;
-  --c-accent: 62 189 168;
-  --c-secondaire: 255 139 112;
+  --c-fond: 11 15 14;
+  --c-carte: 21 28 26;
+  --c-texte: 238 242 236;
+  --c-encre: 30 40 36;
+  --c-sur-encre: 245 247 240;
+  --c-accent: 212 255 58;
+  --c-bouton: 212 255 58;
+  --c-bouton-texte: 14 26 22;
+  --c-secondaire: 255 122 89;
+  --c-danger: 255 138 110;
   --c-succes: 84 196 144;
   --c-alerte: 245 191 56;
 }
-html {
-  font-size: var(--taille-texte);
+
+@layer base {
+  html {
+    font-size: var(--taille-texte);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-fond font-texte text-texte antialiased;
+    margin: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-titre;
+    font-variant-numeric: tabular-nums;
+  }
+  h1 {
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 0.95;
+  }
 }
-body {
-  @apply bg-fond font-texte text-texte antialiased;
-  margin: 0;
-  padding-bottom: env(safe-area-inset-bottom);
+
+@layer components {
+  .carte {
+    @apply rounded-forma border border-texte/10 bg-carte p-4;
+  }
+  /* Bandeau sombre avec diagonales : le « poster » de l'interface */
+  .hero {
+    @apply relative overflow-hidden rounded-forma bg-encre p-5 text-sur-encre;
+    background-image: linear-gradient(
+      115deg,
+      transparent 58%,
+      rgb(var(--c-volt) / 0.16) 58%,
+      rgb(var(--c-volt) / 0.16) 65%,
+      transparent 65%,
+      transparent 72%,
+      rgb(var(--c-volt) / 0.08) 72%,
+      rgb(var(--c-volt) / 0.08) 76%,
+      transparent 76%
+    );
+  }
+  .slash {
+    @apply h-1.5 w-14 -skew-x-12 rounded-sm bg-accent;
+  }
+  .btn-principal {
+    @apply flex min-h-14 w-full items-center justify-center rounded-forma bg-bouton px-6 font-titre text-xl font-extrabold italic uppercase tracking-wide text-bouton-texte transition-transform duration-200 active:scale-[0.98];
+  }
+  .btn-principal:disabled {
+    opacity: 0.4;
+  }
+  .btn-secondaire {
+    @apply flex min-h-14 w-full items-center justify-center rounded-forma border-2 border-texte/80 bg-transparent px-6 font-titre text-lg font-bold uppercase tracking-wide text-texte transition-transform duration-200 active:scale-[0.98];
+  }
 }
-h1,
-h2,
-h3 {
-  @apply font-titre;
-  font-variant-numeric: tabular-nums;
-}
-.btn-principal {
-  @apply flex min-h-12 w-full items-center justify-center rounded-forma bg-accent px-4 font-titre font-bold text-fond transition-colors duration-200;
-}
-.carte {
-  @apply rounded-forma bg-carte p-4 shadow-sm;
-}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
-}
-
-.btn-secondaire {
-  @apply flex min-h-12 w-full items-center justify-center rounded-forma border border-texte/20 bg-carte px-4 font-titre font-bold transition-colors duration-200;
-}
-.btn-principal:disabled {
-  opacity: 0.5;
 }

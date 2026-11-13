@@ -29,7 +29,7 @@ function GardeProfil({ children }: { children: ReactNode }) {
 function MiseEnPage() {
   return (
     <>
-      <main className="mx-auto max-w-xl px-4 pb-24 pt-6">
+      <main className="mx-auto max-w-xl px-4 pb-32 pt-6">
         <Suspense fallback={<p>{fr.commun.chargement}</p>}>
           <Outlet />
         </Suspense>

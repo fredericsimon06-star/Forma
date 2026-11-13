@@ -54,8 +54,10 @@ export function Onboarding() {
   if (mineur) {
     return (
       <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center px-4 py-6">
-        <h1 className="mb-3 text-2xl font-extrabold">{t.mineur.titre}</h1>
-        <p className="carte mb-4">{t.mineur.texte}</p>
+        <div className="hero mb-4">
+          <h1 className="text-4xl">{t.mineur.titre}</h1>
+          <p className="mt-3 text-sur-encre/85">{t.mineur.texte}</p>
+        </div>
         <button
           type="button"
           className="btn-secondaire"
@@ -85,10 +87,13 @@ export function Onboarding() {
   );
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-xl flex-col px-4 pb-6 pt-6">
+    <div className="mx-auto flex min-h-screen max-w-xl flex-col px-4 pt-6">
       <header className="mb-6">
-        <div className="mb-2 flex items-center justify-between">
-          <p className="text-sm text-texte/70">{t.etape(etape, TOTAL)}</p>
+        <div className="mb-4 flex items-center justify-between">
+          <p className="font-titre text-3xl font-extrabold italic uppercase leading-none tracking-wide">
+            {fr.app.nom}
+            <span className="text-accent">/</span>
+          </p>
           <button
             type="button"
             onClick={passer}
@@ -97,37 +102,53 @@ export function Onboarding() {
             {t.passer}
           </button>
         </div>
+        <p className="mb-3 font-titre text-6xl font-extrabold italic leading-none" aria-hidden="true">
+          {String(etape).padStart(2, '0')}
+          <span className="text-2xl text-texte/50">/{String(TOTAL).padStart(2, '0')}</span>
+        </p>
+        <span className="sr-only">{t.etape(etape, TOTAL)}</span>
         <div
           role="progressbar"
           aria-label={t.progression}
           aria-valuemin={1}
           aria-valuemax={TOTAL}
           aria-valuenow={etape}
-          className="h-2 rounded-full bg-texte/10"
+          className="flex gap-1.5"
         >
-          <div
-            className="h-2 rounded-full bg-accent transition-all duration-200"
-            style={{ width: `${(etape / TOTAL) * 100}%` }}
-          />
+          {Array.from({ length: TOTAL }, (_, i) => (
+            <span
+              key={i}
+              className={`h-1.5 flex-1 -skew-x-12 rounded-sm transition-colors duration-200 ${i < etape ? 'bg-accent' : 'bg-texte/15'}`}
+            />
+          ))}
         </div>
       </header>
       <main className="flex-1">
         {contenu}
         {erreur && (
-          <p role="alert" className="carte border border-secondaire font-bold">
+          <p role="alert" className="carte border-danger font-bold text-danger">
             {t.erreurEnregistrement}
           </p>
         )}
       </main>
-      <footer className="mt-6 grid gap-2">
+      <footer className="sticky bottom-0 -mx-4 mt-6 grid gap-2 border-t border-texte/10 bg-fond px-4 pb-5 pt-4">
         {recap ? (
           <button type="button" className="btn-principal" onClick={() => void terminer()}>
             {t.commencer}
           </button>
         ) : etape === 5 ? (
-          <>
-            <button type="button" className="btn-principal" onClick={() => setRecap(true)}>
-              {t.parq.voirRecap}
+          <button type="button" className="btn-principal" onClick={() => setRecap(true)}>
+            {t.parq.voirRecap}
+          </button>
+        ) : (
+          <button type="button" className="btn-principal" disabled={!peutContinuer} onClick={suivant}>
+            {t.continuer}
+          </button>
+        )}
+        {etape === 5 && !recap ? (
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" className="btn-secondaire" onClick={() => setEtape((e) => e - 1)}>
+              {t.precedent}
             </button>
             <button
               type="button"
@@ -139,20 +160,17 @@ export function Onboarding() {
             >
               {t.parq.passer}
             </button>
-          </>
+          </div>
         ) : (
-          <button type="button" className="btn-principal" disabled={!peutContinuer} onClick={suivant}>
-            {t.continuer}
-          </button>
-        )}
-        {(recap || etape > 1) && (
-          <button
-            type="button"
-            className="btn-secondaire"
-            onClick={() => (recap ? setRecap(false) : setEtape((e) => e - 1))}
-          >
-            {t.precedent}
-          </button>
+          (recap || etape > 1) && (
+            <button
+              type="button"
+              className="btn-secondaire"
+              onClick={() => (recap ? setRecap(false) : setEtape((e) => e - 1))}
+            >
+              {t.precedent}
+            </button>
+          )
         )}
       </footer>
     </div>
