@@ -1,0 +1,1528 @@
+[
+  {
+    "id": "squat_poids_du_corps",
+    "nom": "Squat au poids du corps",
+    "muscles": ["quadriceps", "fessiers"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Pieds écartés à la largeur des épaules, pointes légèrement ouvertes.",
+      "Descends en poussant les hanches vers l’arrière, poitrine fière.",
+      "Genoux dans l’axe des pieds, talons au sol.",
+      "Remonte en poussant dans le sol sans verrouiller brutalement les genoux."
+    ],
+    "erreurs": ["Genoux qui rentrent vers l’intérieur.", "Talons qui décollent du sol."],
+    "variantes": {
+      "plusFacile": ["squat_chaise"],
+      "plusDifficile": ["goblet_squat", "squat_bulgare_poids_du_corps"]
+    },
+    "mouvement": "squat",
+    "impact": "faible"
+  },
+  {
+    "id": "squat_chaise",
+    "nom": "Squat à la chaise",
+    "muscles": ["quadriceps", "fessiers"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Place une chaise stable derrière toi.",
+      "Assieds-toi en contrôlant la descente, puis relève-toi sans élan.",
+      "Garde le dos droit et les genoux dans l’axe des pieds."
+    ],
+    "erreurs": ["Se laisser tomber sur la chaise.", "Se pousser avec les mains pour se relever."],
+    "variantes": {
+      "plusDifficile": ["squat_poids_du_corps"]
+    },
+    "mouvement": "squat",
+    "impact": "faible"
+  },
+  {
+    "id": "squat_saute",
+    "nom": "Squat sauté",
+    "muscles": ["quadriceps", "fessiers", "mollets"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Descends en squat, puis saute en poussant fort dans le sol.",
+      "Réceptionne en douceur, genoux fléchis, sur la pointe puis le talon.",
+      "Enchaîne uniquement si la réception reste silencieuse et contrôlée."
+    ],
+    "erreurs": ["Réceptionner jambes tendues.", "Genoux qui rentrent à la réception."],
+    "variantes": {
+      "sansImpact": ["squat_poids_du_corps", "squat_chaise"]
+    },
+    "mouvement": "squat",
+    "impact": "eleve"
+  },
+  {
+    "id": "goblet_squat",
+    "nom": "Goblet squat",
+    "muscles": ["quadriceps", "fessiers"],
+    "equipment": "halteres",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Tiens un haltère contre la poitrine, coudes sous le poids.",
+      "Descends entre les jambes, buste droit.",
+      "Garde les talons au sol et pousse pour remonter.",
+      "Expire en remontant."
+    ],
+    "erreurs": ["Buste qui s’effondre vers l’avant.", "Haltère qui s’éloigne de la poitrine."],
+    "variantes": {
+      "plusFacile": ["squat_poids_du_corps"],
+      "plusDifficile": ["squat_barre"],
+      "confortArticulaire": ["presse_cuisses"]
+    },
+    "mouvement": "squat",
+    "impact": "faible"
+  },
+  {
+    "id": "squat_barre",
+    "nom": "Squat à la barre",
+    "muscles": ["quadriceps", "fessiers", "lombaires"],
+    "equipment": "barre",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Barre posée sur le haut des trapèzes, mains serrées, coudes vers le bas.",
+      "Inspire, gaine le ventre et descends hanches en arrière.",
+      "Descends à une profondeur que tu contrôles, genoux dans l’axe.",
+      "Utilise des sécurités ou un partenaire si tu travailles lourd."
+    ],
+    "erreurs": ["Dos qui s’arrondit en bas du mouvement.", "Charge trop lourde qui raccourcit l’amplitude."],
+    "variantes": {
+      "plusFacile": ["goblet_squat"],
+      "confortArticulaire": ["presse_cuisses"]
+    },
+    "mouvement": "squat",
+    "impact": "faible"
+  },
+  {
+    "id": "presse_cuisses",
+    "nom": "Presse à cuisses",
+    "muscles": ["quadriceps", "fessiers"],
+    "equipment": "machine",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Règle le siège pour que les genoux soient fléchis à environ 90° en bas.",
+      "Pose les pieds à largeur d’épaules, bassin collé au dossier.",
+      "Pousse sans verrouiller complètement les genoux en haut."
+    ],
+    "erreurs": ["Décoller le bassin du dossier.", "Verrouiller les genoux en extension."],
+    "variantes": {
+      "plusFacile": ["goblet_squat"]
+    },
+    "mouvement": "squat",
+    "impact": "faible"
+  },
+  {
+    "id": "fentes_arriere",
+    "nom": "Fentes arrière",
+    "muscles": ["quadriceps", "fessiers"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Fais un grand pas en arrière et descends à la verticale.",
+      "Le genou avant reste au-dessus de la cheville.",
+      "Pousse sur le pied avant pour revenir, puis alterne les jambes."
+    ],
+    "erreurs": ["Pas trop court qui bloque le genou vers l’avant.", "Buste qui bascule d’un côté."],
+    "variantes": {
+      "plusDifficile": ["fentes_marchees_halteres", "squat_bulgare_poids_du_corps"],
+      "confortArticulaire": ["squat_chaise"]
+    },
+    "mouvement": "fente",
+    "impact": "faible"
+  },
+  {
+    "id": "fentes_marchees_halteres",
+    "nom": "Fentes marchées aux haltères",
+    "muscles": ["quadriceps", "fessiers"],
+    "equipment": "halteres",
+    "loadMode": "charge_par_main",
+    "unilateral": false,
+    "consignes": [
+      "Un haltère dans chaque main, bras le long du corps.",
+      "Avance d’un grand pas et descends le genou arrière vers le sol.",
+      "Pousse sur le pied avant pour avancer sur la jambe suivante."
+    ],
+    "erreurs": ["Pas trop long qui crée un déséquilibre.", "Haltères qui balancent."],
+    "variantes": {
+      "plusFacile": ["fentes_arriere"],
+      "confortArticulaire": ["fentes_arriere"]
+    },
+    "mouvement": "fente",
+    "impact": "faible"
+  },
+  {
+    "id": "fentes_sautees",
+    "nom": "Fentes sautées",
+    "muscles": ["quadriceps", "fessiers", "mollets"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Descends en fente, puis saute en changeant de jambe en l’air.",
+      "Réceptionne en amortissant, genou avant au-dessus de la cheville.",
+      "Garde le buste droit tout au long du mouvement."
+    ],
+    "erreurs": ["Réception raide sur jambe tendue.", "Perdre l’équilibre à l’atterrissage."],
+    "variantes": {
+      "sansImpact": ["fentes_arriere"]
+    },
+    "mouvement": "fente",
+    "impact": "eleve"
+  },
+  {
+    "id": "squat_bulgare",
+    "nom": "Squat bulgare aux haltères",
+    "muscles": ["quadriceps", "fessiers"],
+    "equipment": "halteres",
+    "loadMode": "charge_par_main",
+    "unilateral": true,
+    "consignes": [
+      "Pied arrière posé sur un banc, un haltère dans chaque main.",
+      "Descends droit en gardant le poids sur la jambe avant.",
+      "Pousse sur le talon avant pour remonter.",
+      "Fais toutes les séries d’un côté, puis de l’autre."
+    ],
+    "erreurs": ["Pied avant trop proche du banc.", "Buste qui se penche trop en avant."],
+    "variantes": {
+      "plusFacile": ["squat_bulgare_poids_du_corps"],
+      "confortArticulaire": ["fentes_arriere"]
+    },
+    "mouvement": "fente",
+    "impact": "faible",
+    "accessoires": ["banc"]
+  },
+  {
+    "id": "squat_bulgare_poids_du_corps",
+    "nom": "Squat bulgare au poids du corps",
+    "muscles": ["quadriceps", "fessiers"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": true,
+    "consignes": [
+      "Pied arrière posé sur un banc, bras croisés ou mains sur les hanches.",
+      "Descends droit, genou avant dans l’axe du pied.",
+      "Remonte en poussant sur le talon avant."
+    ],
+    "erreurs": ["Pied avant trop proche du banc.", "Genou avant qui rentre."],
+    "variantes": {
+      "plusFacile": ["fentes_arriere"],
+      "plusDifficile": ["squat_bulgare"]
+    },
+    "mouvement": "fente",
+    "impact": "faible",
+    "accessoires": ["banc"]
+  },
+  {
+    "id": "montee_banc",
+    "nom": "Montée sur banc",
+    "muscles": ["quadriceps", "fessiers"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": true,
+    "consignes": [
+      "Pose tout le pied sur un banc solide à hauteur de genou.",
+      "Monte en poussant sur la jambe d’appui, sans élan de l’autre jambe.",
+      "Redescends lentement, puis change de côté."
+    ],
+    "erreurs": ["Se pousser avec la jambe qui reste au sol.", "Banc trop haut qui arrondit le dos."],
+    "variantes": {
+      "plusFacile": ["squat_chaise"],
+      "confortArticulaire": ["squat_chaise"]
+    },
+    "mouvement": "fente",
+    "impact": "faible",
+    "accessoires": ["banc"]
+  },
+  {
+    "id": "rdl_halteres",
+    "nom": "Soulevé de terre roumain aux haltères",
+    "muscles": ["ischios", "fessiers", "lombaires"],
+    "equipment": "halteres",
+    "loadMode": "charge_par_main",
+    "unilateral": false,
+    "consignes": [
+      "Haltères devant les cuisses, jambes très légèrement fléchies.",
+      "Pousse les hanches vers l’arrière en gardant le dos plat.",
+      "Descends jusqu’à sentir l’arrière des cuisses s’étirer.",
+      "Remonte en poussant les hanches vers l’avant."
+    ],
+    "erreurs": ["Dos qui s’arrondit.", "Transformer le mouvement en squat."],
+    "variantes": {
+      "plusFacile": ["pont_fessier"],
+      "plusDifficile": ["souleve_de_terre"],
+      "confortArticulaire": ["pont_fessier_halteres"]
+    },
+    "mouvement": "charniere",
+    "impact": "faible"
+  },
+  {
+    "id": "souleve_de_terre",
+    "nom": "Soulevé de terre à la barre",
+    "muscles": ["ischios", "fessiers", "lombaires", "dos"],
+    "equipment": "barre",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Barre au-dessus du milieu des pieds, prise aux épaules ou un peu plus large.",
+      "Gaine le tronc, dos plat, et pousse le sol des pieds.",
+      "Termine debout, hanches verrouillées, sans te pencher en arrière.",
+      "Repose la barre en contrôlant, hanches d’abord."
+    ],
+    "erreurs": ["Barre qui s’éloigne des jambes.", "Tirer avec le dos au lieu de pousser avec les jambes."],
+    "variantes": {
+      "plusFacile": ["rdl_halteres"],
+      "confortArticulaire": ["rdl_halteres"]
+    },
+    "mouvement": "charniere",
+    "impact": "faible"
+  },
+  {
+    "id": "charniere_unipodale",
+    "nom": "Charnière unipodale au poids du corps",
+    "muscles": ["ischios", "fessiers"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": true,
+    "consignes": [
+      "Tiens-toi sur une jambe, genou légèrement fléchi.",
+      "Penche le buste en envoyant l’autre jambe vers l’arrière.",
+      "Garde les hanches face au sol, dos plat.",
+      "Reviens debout en contractant les fessiers. Appuie-toi d’une main si besoin."
+    ],
+    "erreurs": ["Hanches qui s’ouvrent sur le côté.", "Dos qui s’arrondit."],
+    "variantes": {
+      "plusFacile": ["pont_fessier"],
+      "plusDifficile": ["rdl_halteres"]
+    },
+    "mouvement": "charniere",
+    "impact": "faible"
+  },
+  {
+    "id": "pont_fessier",
+    "nom": "Pont fessier",
+    "muscles": ["fessiers", "ischios"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Allongé sur le dos, genoux fléchis, pieds à plat.",
+      "Pousse dans les talons et monte le bassin.",
+      "Serre les fessiers en haut une seconde, côtes basses.",
+      "Redescends sans poser complètement le bassin."
+    ],
+    "erreurs": ["Creuser le bas du dos en haut.", "Pousser sur la pointe des pieds."],
+    "variantes": {
+      "plusDifficile": ["pont_fessier_unipodal", "pont_fessier_halteres"]
+    },
+    "mouvement": "extension_hanche",
+    "impact": "faible"
+  },
+  {
+    "id": "pont_fessier_halteres",
+    "nom": "Pont fessier lesté",
+    "muscles": ["fessiers", "ischios"],
+    "equipment": "halteres",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Dos au sol, un haltère posé sur le bassin et maintenu à deux mains.",
+      "Pousse dans les talons pour monter le bassin.",
+      "Marque une pause en haut en serrant les fessiers."
+    ],
+    "erreurs": ["Haltère qui glisse : cale-le avec une serviette.", "Cambrer le bas du dos."],
+    "variantes": {
+      "plusFacile": ["pont_fessier"],
+      "plusDifficile": ["hip_thrust_barre"]
+    },
+    "mouvement": "extension_hanche",
+    "impact": "faible"
+  },
+  {
+    "id": "hip_thrust_barre",
+    "nom": "Hip thrust à la barre",
+    "muscles": ["fessiers", "ischios"],
+    "equipment": "barre",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Haut du dos appuyé sur un banc, barre calée sur les hanches avec un coussin.",
+      "Pousse dans les talons pour aligner genoux, hanches et épaules.",
+      "Garde le menton rentré et les côtes basses."
+    ],
+    "erreurs": ["Cambrer fortement en haut du mouvement.", "Pieds trop loin ou trop près du banc."],
+    "variantes": {
+      "plusFacile": ["pont_fessier_halteres"]
+    },
+    "mouvement": "extension_hanche",
+    "impact": "faible",
+    "accessoires": ["banc"]
+  },
+  {
+    "id": "pont_fessier_unipodal",
+    "nom": "Pont fessier unipodal",
+    "muscles": ["fessiers", "ischios"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": true,
+    "consignes": [
+      "Une jambe tendue, l’autre pied à plat au sol.",
+      "Monte le bassin en poussant dans le talon.",
+      "Garde les hanches alignées, sans rotation."
+    ],
+    "erreurs": ["Bassin qui bascule d’un côté.", "Cambrer le bas du dos."],
+    "variantes": {
+      "plusFacile": ["pont_fessier"]
+    },
+    "mouvement": "extension_hanche",
+    "impact": "faible"
+  },
+  {
+    "id": "leg_curl_machine",
+    "nom": "Leg curl à la machine",
+    "muscles": ["ischios"],
+    "equipment": "machine",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Règle la machine : axe du genou aligné avec l’axe de rotation.",
+      "Fléchis les jambes sans décoller le bassin.",
+      "Reviens lentement, en contrôlant la charge."
+    ],
+    "erreurs": ["Décoller les hanches du banc.", "Mouvement trop rapide, sans contrôle."],
+    "variantes": {
+      "plusFacile": ["curl_ischios_glisse"]
+    },
+    "mouvement": "flexion_jambe",
+    "impact": "faible"
+  },
+  {
+    "id": "curl_ischios_glisse",
+    "nom": "Curl ischios glissé",
+    "muscles": ["ischios", "fessiers"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Allongé sur le dos, talons sur une serviette, sur sol lisse.",
+      "Monte le bassin, puis fais glisser les talons vers les fesses.",
+      "Reviens lentement en gardant le bassin haut."
+    ],
+    "erreurs": ["Bassin qui retombe pendant le mouvement.", "Aller trop vite et perdre le contrôle."],
+    "variantes": {
+      "plusFacile": ["pont_fessier"],
+      "plusDifficile": ["leg_curl_machine"]
+    },
+    "mouvement": "flexion_jambe",
+    "impact": "faible"
+  },
+  {
+    "id": "pompes",
+    "nom": "Pompes",
+    "muscles": ["pectoraux", "triceps", "epaules"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Mains un peu plus larges que les épaules, corps gainé de la tête aux talons.",
+      "Descends la poitrine vers le sol, coudes à environ 45° du buste.",
+      "Pousse le sol pour revenir sans cambrer."
+    ],
+    "erreurs": ["Bassin qui s’affaisse.", "Coudes écartés à 90° du buste."],
+    "variantes": {
+      "plusFacile": ["pompes_genoux"],
+      "plusDifficile": ["pompes_pieds_sureleves"],
+      "confortArticulaire": ["pompes_genoux"]
+    },
+    "mouvement": "poussee_horizontale",
+    "impact": "faible"
+  },
+  {
+    "id": "pompes_genoux",
+    "nom": "Pompes sur les genoux",
+    "muscles": ["pectoraux", "triceps", "epaules"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Genoux au sol, corps aligné des genoux à la tête.",
+      "Descends la poitrine vers le sol, coudes à 45°.",
+      "Pousse pour revenir en gardant les abdos serrés."
+    ],
+    "erreurs": ["Fesses qui montent.", "Amplitude trop courte."],
+    "variantes": {
+      "plusDifficile": ["pompes"]
+    },
+    "mouvement": "poussee_horizontale",
+    "impact": "faible"
+  },
+  {
+    "id": "pompes_pieds_sureleves",
+    "nom": "Pompes pieds surélevés",
+    "muscles": ["pectoraux", "epaules", "triceps"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Pieds posés sur un banc, mains au sol sous les épaules.",
+      "Garde le corps gainé et descends sous contrôle.",
+      "Pousse en gardant la nuque dans l’axe."
+    ],
+    "erreurs": ["Bassin qui plie.", "Tête qui plonge vers le sol."],
+    "variantes": {
+      "plusFacile": ["pompes"],
+      "plusDifficile": ["pompes_lestees"]
+    },
+    "mouvement": "poussee_horizontale",
+    "impact": "faible",
+    "accessoires": ["banc"]
+  },
+  {
+    "id": "pompes_lestees",
+    "nom": "Pompes lestées",
+    "muscles": ["pectoraux", "triceps", "epaules"],
+    "equipment": "lest",
+    "loadMode": "lest_ajoute",
+    "unilateral": false,
+    "consignes": [
+      "Place le lest (gilet ou disque sur le haut du dos) de façon stable.",
+      "Garde un gainage strict, descends coudes à 45°.",
+      "Arrête la série dès que la posture se dégrade."
+    ],
+    "erreurs": ["Lest qui glisse ou déséquilibre.", "Perdre le gainage pour finir la série."],
+    "variantes": {
+      "plusFacile": ["pompes_pieds_sureleves"]
+    },
+    "mouvement": "poussee_horizontale",
+    "impact": "faible"
+  },
+  {
+    "id": "developpe_sol_halteres",
+    "nom": "Développé au sol aux haltères",
+    "muscles": ["pectoraux", "triceps", "epaules"],
+    "equipment": "halteres",
+    "loadMode": "charge_par_main",
+    "unilateral": false,
+    "consignes": [
+      "Allongé au sol, genoux fléchis, un haltère dans chaque main.",
+      "Pousse les haltères au-dessus de la poitrine.",
+      "Redescends jusqu’à ce que les coudes touchent le sol, sans rebond."
+    ],
+    "erreurs": ["Laisser retomber les coudes sur le sol.", "Poignets cassés vers l’arrière."],
+    "variantes": {
+      "plusFacile": ["pompes"],
+      "plusDifficile": ["developpe_couche_barre"],
+      "confortArticulaire": ["developpe_machine_pectoraux"]
+    },
+    "mouvement": "poussee_horizontale",
+    "impact": "faible"
+  },
+  {
+    "id": "developpe_couche_barre",
+    "nom": "Développé couché à la barre",
+    "muscles": ["pectoraux", "triceps", "epaules"],
+    "equipment": "barre",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Omoplates serrées et pieds ancrés au sol.",
+      "Descends la barre vers le bas de la poitrine, coudes à environ 45°.",
+      "Pousse en ligne droite sans décoller les fesses.",
+      "Travaille avec des sécurités ou un partenaire."
+    ],
+    "erreurs": ["Rebondir sur la poitrine.", "Décoller les fesses du banc."],
+    "variantes": {
+      "plusFacile": ["developpe_sol_halteres"],
+      "confortArticulaire": ["developpe_machine_pectoraux"]
+    },
+    "mouvement": "poussee_horizontale",
+    "impact": "faible",
+    "accessoires": ["banc"]
+  },
+  {
+    "id": "developpe_machine_pectoraux",
+    "nom": "Développé machine pectoraux",
+    "muscles": ["pectoraux", "triceps"],
+    "equipment": "machine",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Règle le siège : poignées à hauteur de poitrine.",
+      "Pousse sans verrouiller les coudes.",
+      "Reviens lentement, omoplates restant plaquées au dossier."
+    ],
+    "erreurs": ["Épaules qui montent vers les oreilles.", "Mouvement trop rapide."],
+    "variantes": {
+      "plusDifficile": ["developpe_couche_barre"]
+    },
+    "mouvement": "poussee_horizontale",
+    "impact": "faible"
+  },
+  {
+    "id": "pompes_elastique",
+    "nom": "Pompes avec élastique",
+    "muscles": ["pectoraux", "triceps", "epaules"],
+    "equipment": "elastique",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Passe l’élastique dans le dos et sous chaque main.",
+      "Garde le corps gainé et descends sous contrôle.",
+      "Pousse jusqu’à l’extension des bras, sans cambrer."
+    ],
+    "erreurs": ["Élastique qui glisse : vérifie son placement.", "Hanches qui montent."],
+    "variantes": {
+      "plusFacile": ["pompes"]
+    },
+    "mouvement": "poussee_horizontale",
+    "impact": "faible"
+  },
+  {
+    "id": "developpe_epaules_halteres",
+    "nom": "Développé épaules aux haltères",
+    "muscles": ["epaules", "triceps"],
+    "equipment": "halteres",
+    "loadMode": "charge_par_main",
+    "unilateral": false,
+    "consignes": [
+      "Debout ou assis, haltères à hauteur des épaules, avant-bras verticaux.",
+      "Pousse au-dessus de la tête en gardant les côtes basses.",
+      "Redescends sous contrôle jusqu’au niveau des oreilles."
+    ],
+    "erreurs": ["Cambrer le bas du dos.", "Haltères qui partent vers l’avant."],
+    "variantes": {
+      "plusFacile": ["developpe_epaules_elastique"],
+      "plusDifficile": ["developpe_militaire_barre"],
+      "confortArticulaire": ["developpe_epaules_machine"]
+    },
+    "mouvement": "poussee_verticale",
+    "impact": "faible"
+  },
+  {
+    "id": "developpe_militaire_barre",
+    "nom": "Développé militaire à la barre",
+    "muscles": ["epaules", "triceps"],
+    "equipment": "barre",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Barre à hauteur de clavicules, fessiers et abdos serrés.",
+      "Pousse la barre au-dessus de la tête en rentrant légèrement le menton.",
+      "Termine bras tendus, barre au-dessus des épaules."
+    ],
+    "erreurs": ["Cambrer fortement.", "Pousser avec les jambes sans le prévoir."],
+    "variantes": {
+      "plusFacile": ["developpe_epaules_halteres"],
+      "confortArticulaire": ["developpe_epaules_machine"]
+    },
+    "mouvement": "poussee_verticale",
+    "impact": "faible"
+  },
+  {
+    "id": "pompes_pike",
+    "nom": "Pompes en pike",
+    "muscles": ["epaules", "triceps"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Hanches hautes en V inversé, mains un peu plus larges que les épaules.",
+      "Descends la tête entre les mains en pliant les coudes.",
+      "Pousse pour revenir en gardant les hanches hautes."
+    ],
+    "erreurs": ["Hanches qui s’abaissent.", "Coudes très écartés."],
+    "variantes": {
+      "plusFacile": ["developpe_epaules_elastique"],
+      "confortArticulaire": ["developpe_epaules_elastique"]
+    },
+    "mouvement": "poussee_verticale",
+    "impact": "faible"
+  },
+  {
+    "id": "developpe_epaules_elastique",
+    "nom": "Développé épaules à l’élastique",
+    "muscles": ["epaules", "triceps"],
+    "equipment": "elastique",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Pose le pied ou les deux pieds sur l’élastique, mains à hauteur d’épaules.",
+      "Pousse au-dessus de la tête sans cambrer.",
+      "Reviens en contrôlant la tension."
+    ],
+    "erreurs": ["Élastique mal calé sous le pied.", "Épaules qui montent aux oreilles."],
+    "variantes": {
+      "plusDifficile": ["developpe_epaules_halteres"]
+    },
+    "mouvement": "poussee_verticale",
+    "impact": "faible"
+  },
+  {
+    "id": "developpe_epaules_machine",
+    "nom": "Développé épaules à la machine",
+    "muscles": ["epaules", "triceps"],
+    "equipment": "machine",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Règle le siège : poignées à hauteur d’épaules.",
+      "Pousse sans verrouiller les coudes.",
+      "Redescends lentement."
+    ],
+    "erreurs": ["Dos décollé du dossier.", "Charge trop lourde qui limite l’amplitude."],
+    "variantes": {
+      "plusDifficile": ["developpe_militaire_barre"]
+    },
+    "mouvement": "poussee_verticale",
+    "impact": "faible"
+  },
+  {
+    "id": "rowing_halteres_unilateral",
+    "nom": "Rowing haltère à un bras",
+    "muscles": ["dos", "biceps"],
+    "equipment": "halteres",
+    "loadMode": "charge_par_main",
+    "unilateral": true,
+    "consignes": [
+      "Une main et un genou en appui sur un banc ou une chaise stable, dos plat.",
+      "Tire l’haltère vers la hanche, coude près du corps.",
+      "Redescends en étirant le dos sans arrondir.",
+      "Fais les séries d’un côté puis de l’autre."
+    ],
+    "erreurs": ["Tourner le buste pour tirer plus lourd.", "Tirer avec le bras seul, sans le dos."],
+    "variantes": {
+      "plusFacile": ["rowing_elastique"],
+      "plusDifficile": ["rowing_barre"],
+      "confortArticulaire": ["tirage_horizontal_machine"]
+    },
+    "mouvement": "tirage_horizontal",
+    "impact": "faible"
+  },
+  {
+    "id": "rowing_barre",
+    "nom": "Rowing barre penché",
+    "muscles": ["dos", "biceps", "lombaires"],
+    "equipment": "barre",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Buste incliné, dos plat, genoux légèrement fléchis.",
+      "Tire la barre vers le bas du ventre.",
+      "Contrôle la descente, sans lâcher la posture."
+    ],
+    "erreurs": ["Dos qui s’arrondit.", "Se redresser pour aider le tirage."],
+    "variantes": {
+      "plusFacile": ["rowing_halteres_unilateral"],
+      "confortArticulaire": ["tirage_horizontal_machine"]
+    },
+    "mouvement": "tirage_horizontal",
+    "impact": "faible"
+  },
+  {
+    "id": "rowing_elastique",
+    "nom": "Rowing à l’élastique",
+    "muscles": ["dos", "biceps"],
+    "equipment": "elastique",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Assis, élastique autour des pieds ou ancré devant toi.",
+      "Tire les coudes vers l’arrière en serrant les omoplates.",
+      "Reviens lentement en gardant la tension."
+    ],
+    "erreurs": ["Épaules qui montent.", "Se pencher en arrière pour tirer."],
+    "variantes": {
+      "plusDifficile": ["rowing_halteres_unilateral"]
+    },
+    "mouvement": "tirage_horizontal",
+    "impact": "faible"
+  },
+  {
+    "id": "tirage_horizontal_machine",
+    "nom": "Tirage horizontal à la machine",
+    "muscles": ["dos", "biceps"],
+    "equipment": "machine",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Poitrine appuyée contre le support, dos droit.",
+      "Tire les poignées vers toi en serrant les omoplates.",
+      "Reviens en étirant légèrement le dos, sous contrôle."
+    ],
+    "erreurs": ["Haussements d’épaules.", "Mouvement par à-coups."],
+    "variantes": {
+      "plusDifficile": ["rowing_barre"]
+    },
+    "mouvement": "tirage_horizontal",
+    "impact": "faible"
+  },
+  {
+    "id": "rowing_inverse_table",
+    "nom": "Rowing inversé sous une table",
+    "muscles": ["dos", "biceps"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Utilise une table très stable et lourde, allonge-toi dessous.",
+      "Attrape le bord, corps gainé, et tire la poitrine vers la table.",
+      "Redescends bras tendus sous contrôle.",
+      "Plie les genoux pour faciliter, tends les jambes pour durcir."
+    ],
+    "erreurs": ["Table instable : vérifie-la avant chaque séance.", "Bassin qui s’affaisse."],
+    "variantes": {
+      "plusFacile": ["rowing_elastique"],
+      "plusDifficile": ["traction"]
+    },
+    "mouvement": "tirage_horizontal",
+    "impact": "faible"
+  },
+  {
+    "id": "face_pull_elastique",
+    "nom": "Face pull à l’élastique",
+    "muscles": ["epaules", "dos"],
+    "equipment": "elastique",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Ancre l’élastique à hauteur du visage.",
+      "Tire vers le visage en écartant les coudes.",
+      "Fais une courte pause en serrant les omoplates."
+    ],
+    "erreurs": ["Coudes qui tombent trop bas.", "Utiliser l’élan du buste."],
+    "variantes": {},
+    "mouvement": "tirage_horizontal",
+    "impact": "faible"
+  },
+  {
+    "id": "traction",
+    "nom": "Traction",
+    "muscles": ["dos", "biceps"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Suspendu à la barre, omoplates basses et engagées.",
+      "Tire la poitrine vers la barre en gardant les coudes vers le bas.",
+      "Redescends bras presque tendus, sous contrôle."
+    ],
+    "erreurs": ["Se balancer pour monter.", "Amplitude trop courte."],
+    "variantes": {
+      "plusFacile": ["traction_assistee_elastique"]
+    },
+    "mouvement": "tirage_vertical",
+    "impact": "faible",
+    "accessoires": ["barre_traction"]
+  },
+  {
+    "id": "traction_assistee_elastique",
+    "nom": "Traction assistée à l’élastique",
+    "muscles": ["dos", "biceps"],
+    "equipment": "elastique",
+    "loadMode": "assistance",
+    "unilateral": false,
+    "consignes": [
+      "Passe l’élastique sur la barre et glisse le genou ou le pied dedans.",
+      "Engage les omoplates et tire la poitrine vers la barre.",
+      "Réduis l’assistance quand tu atteins le haut de la fourchette."
+    ],
+    "erreurs": ["Rebondir dans l’élastique.", "Tirer avec les bras sans engager le dos."],
+    "variantes": {
+      "plusFacile": ["tirage_vertical_elastique"],
+      "plusDifficile": ["traction"]
+    },
+    "mouvement": "tirage_vertical",
+    "impact": "faible",
+    "accessoires": ["barre_traction"]
+  },
+  {
+    "id": "traction_assistee_machine",
+    "nom": "Traction assistée à la machine",
+    "muscles": ["dos", "biceps"],
+    "equipment": "machine",
+    "loadMode": "assistance",
+    "unilateral": false,
+    "consignes": [
+      "Règle l’assistance : plus la charge est haute, plus le mouvement est facile.",
+      "Tire la poitrine vers les poignées, coudes vers le bas.",
+      "Reviens lentement bras presque tendus."
+    ],
+    "erreurs": ["Épaules qui montent aux oreilles.", "Se pencher en arrière."],
+    "variantes": {
+      "plusDifficile": ["traction"]
+    },
+    "mouvement": "tirage_vertical",
+    "impact": "faible"
+  },
+  {
+    "id": "tirage_vertical_poulie",
+    "nom": "Tirage vertical à la poulie",
+    "muscles": ["dos", "biceps"],
+    "equipment": "machine",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Cuisses calées sous les rouleaux, buste légèrement incliné.",
+      "Tire la barre vers le haut de la poitrine.",
+      "Reviens bras tendus en contrôlant la remontée."
+    ],
+    "erreurs": ["Tirer derrière la nuque.", "Balancer le buste pour aider le tirage."],
+    "variantes": {
+      "plusDifficile": ["traction"]
+    },
+    "mouvement": "tirage_vertical",
+    "impact": "faible"
+  },
+  {
+    "id": "tirage_vertical_elastique",
+    "nom": "Tirage vertical à l’élastique",
+    "muscles": ["dos", "biceps"],
+    "equipment": "elastique",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Ancre l’élastique en hauteur (porte, barre) et mets-toi à genoux dessous.",
+      "Tire les coudes vers les côtes, poitrine ouverte.",
+      "Reviens bras tendus, sous contrôle."
+    ],
+    "erreurs": ["Ancrage qui glisse : vérifie-le.", "Épaules qui montent vers les oreilles."],
+    "variantes": {
+      "plusDifficile": ["traction_assistee_elastique"]
+    },
+    "mouvement": "tirage_vertical",
+    "impact": "faible"
+  },
+  {
+    "id": "superman_y",
+    "nom": "Superman en Y",
+    "muscles": ["dos", "lombaires", "epaules"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Allongé sur le ventre, bras tendus en Y devant toi.",
+      "Soulève bras et poitrine du sol en serrant les omoplates.",
+      "Garde la nuque neutre, regard vers le sol."
+    ],
+    "erreurs": ["Relever la tête et cambrer le cou.", "Mouvement trop rapide."],
+    "variantes": {
+      "plusDifficile": ["tirage_vertical_elastique"]
+    },
+    "mouvement": "tirage_vertical",
+    "impact": "faible"
+  },
+  {
+    "id": "curl_halteres",
+    "nom": "Curl aux haltères",
+    "muscles": ["biceps", "avant_bras"],
+    "equipment": "halteres",
+    "loadMode": "charge_par_main",
+    "unilateral": false,
+    "consignes": [
+      "Coudes près du corps, haltères paumes vers l’avant.",
+      "Fléchis les coudes sans balancer le buste.",
+      "Redescends lentement jusqu’à l’extension."
+    ],
+    "erreurs": ["Balancer le buste.", "Coudes qui partent vers l’avant."],
+    "variantes": {
+      "plusFacile": ["curl_elastique"],
+      "confortArticulaire": ["curl_marteau"]
+    },
+    "mouvement": "flexion_coude",
+    "impact": "faible"
+  },
+  {
+    "id": "curl_marteau",
+    "nom": "Curl marteau",
+    "muscles": ["biceps", "avant_bras"],
+    "equipment": "halteres",
+    "loadMode": "charge_par_main",
+    "unilateral": false,
+    "consignes": [
+      "Paumes face à face, coudes collés au corps.",
+      "Monte les haltères vers les épaules.",
+      "Redescends lentement."
+    ],
+    "erreurs": ["Balancer le buste.", "Lever les épaules."],
+    "variantes": {
+      "plusFacile": ["curl_elastique"]
+    },
+    "mouvement": "flexion_coude",
+    "impact": "faible"
+  },
+  {
+    "id": "curl_elastique",
+    "nom": "Curl à l’élastique",
+    "muscles": ["biceps"],
+    "equipment": "elastique",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Pose les pieds sur l’élastique, coudes près du corps.",
+      "Fléchis les coudes jusqu’en haut.",
+      "Reviens en gardant la tension."
+    ],
+    "erreurs": ["Épaules qui avancent.", "Élastique qui lâche : vérifie son état."],
+    "variantes": {
+      "plusDifficile": ["curl_halteres"]
+    },
+    "mouvement": "flexion_coude",
+    "impact": "faible"
+  },
+  {
+    "id": "curl_serviette_isometrique",
+    "nom": "Curl isométrique à la serviette",
+    "muscles": ["biceps", "avant_bras"],
+    "equipment": "poids_du_corps",
+    "loadMode": "duree",
+    "unilateral": false,
+    "consignes": [
+      "Passe une serviette sous un pied et tiens-en les extrémités.",
+      "Tire comme pour un curl en résistant avec la jambe.",
+      "Maintiens la tension régulière pendant toute la durée."
+    ],
+    "erreurs": ["Tension irrégulière, par à-coups.", "Retenir sa respiration."],
+    "variantes": {
+      "plusDifficile": ["curl_elastique"]
+    },
+    "mouvement": "flexion_coude",
+    "impact": "faible"
+  },
+  {
+    "id": "extension_triceps_halteres",
+    "nom": "Extension triceps à l’haltère",
+    "muscles": ["triceps"],
+    "equipment": "halteres",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Tiens un haltère à deux mains au-dessus de la tête.",
+      "Descends derrière la nuque en gardant les coudes serrés.",
+      "Remonte en tendant les bras sans cambrer."
+    ],
+    "erreurs": ["Coudes qui s’écartent.", "Cambrer le bas du dos."],
+    "variantes": {
+      "confortArticulaire": ["extension_triceps_elastique"]
+    },
+    "mouvement": "extension_coude",
+    "impact": "faible"
+  },
+  {
+    "id": "dips_banc",
+    "nom": "Dips sur banc",
+    "muscles": ["triceps", "epaules", "pectoraux"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Mains sur le bord d’un banc stable, jambes fléchies ou tendues.",
+      "Descends en pliant les coudes vers l’arrière, épaules loin des oreilles.",
+      "Remonte en poussant dans les paumes."
+    ],
+    "erreurs": ["Descendre trop bas, épaules en avant.", "Coudes qui s’écartent."],
+    "variantes": {
+      "plusFacile": ["pompes_diamant"],
+      "confortArticulaire": ["extension_triceps_elastique"]
+    },
+    "mouvement": "extension_coude",
+    "impact": "faible",
+    "accessoires": ["banc"]
+  },
+  {
+    "id": "extension_triceps_elastique",
+    "nom": "Extension triceps à l’élastique",
+    "muscles": ["triceps"],
+    "equipment": "elastique",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Ancre l’élastique en hauteur, coudes serrés contre les côtes.",
+      "Tends les bras vers le bas sans bouger les épaules.",
+      "Reviens lentement."
+    ],
+    "erreurs": ["Épaules qui participent au mouvement.", "Coudes qui s’écartent."],
+    "variantes": {},
+    "mouvement": "extension_coude",
+    "impact": "faible"
+  },
+  {
+    "id": "pompes_diamant",
+    "nom": "Pompes diamant",
+    "muscles": ["triceps", "pectoraux"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Mains rapprochées sous la poitrine, pouces et index proches.",
+      "Garde le corps gainé et les coudes près du buste.",
+      "Pousse jusqu’à l’extension complète."
+    ],
+    "erreurs": ["Coudes qui s’écartent.", "Poignets douloureux : passe à une prise plus large."],
+    "variantes": {
+      "plusFacile": ["pompes_genoux"],
+      "confortArticulaire": ["extension_triceps_elastique"]
+    },
+    "mouvement": "extension_coude",
+    "impact": "faible"
+  },
+  {
+    "id": "elevations_laterales_halteres",
+    "nom": "Élévations latérales aux haltères",
+    "muscles": ["epaules"],
+    "equipment": "halteres",
+    "loadMode": "charge_par_main",
+    "unilateral": false,
+    "consignes": [
+      "Légère flexion des coudes, haltères le long du corps.",
+      "Monte les bras sur les côtés jusqu’à hauteur d’épaules.",
+      "Redescends lentement, sans élan."
+    ],
+    "erreurs": ["Hausser les épaules.", "Utiliser l’élan du buste."],
+    "variantes": {
+      "confortArticulaire": ["elevations_laterales_elastique"]
+    },
+    "mouvement": "elevation_laterale",
+    "impact": "faible"
+  },
+  {
+    "id": "elevations_laterales_elastique",
+    "nom": "Élévations latérales à l’élastique",
+    "muscles": ["epaules"],
+    "equipment": "elastique",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Pieds sur l’élastique, coudes légèrement fléchis.",
+      "Monte les bras jusqu’à hauteur d’épaules.",
+      "Reviens lentement."
+    ],
+    "erreurs": ["Élan du buste.", "Épaules crispées vers les oreilles."],
+    "variantes": {
+      "plusDifficile": ["elevations_laterales_halteres"]
+    },
+    "mouvement": "elevation_laterale",
+    "impact": "faible"
+  },
+  {
+    "id": "elevations_laterales_isometriques",
+    "nom": "Élévation latérale isométrique au mur",
+    "muscles": ["epaules"],
+    "equipment": "poids_du_corps",
+    "loadMode": "duree",
+    "unilateral": true,
+    "consignes": [
+      "Place-toi de côté contre un mur, dos de la main contre le mur.",
+      "Pousse contre le mur comme pour monter le bras, sans bouger.",
+      "Maintiens une tension régulière, puis change de côté."
+    ],
+    "erreurs": ["Épaule qui monte vers l’oreille.", "Retenir sa respiration."],
+    "variantes": {
+      "plusDifficile": ["elevations_laterales_elastique"]
+    },
+    "mouvement": "elevation_laterale",
+    "impact": "faible"
+  },
+  {
+    "id": "planche",
+    "nom": "Planche",
+    "muscles": ["abdos", "epaules"],
+    "equipment": "poids_du_corps",
+    "loadMode": "duree",
+    "unilateral": false,
+    "consignes": [
+      "Avant-bras au sol, coudes sous les épaules.",
+      "Corps aligné de la tête aux talons, fessiers et abdos serrés.",
+      "Respire normalement, regard vers le sol."
+    ],
+    "erreurs": ["Bassin qui s’affaisse.", "Fesses trop hautes."],
+    "variantes": {
+      "plusFacile": ["dead_bug"],
+      "plusDifficile": ["planche_laterale"]
+    },
+    "mouvement": "gainage",
+    "impact": "faible"
+  },
+  {
+    "id": "planche_laterale",
+    "nom": "Planche latérale",
+    "muscles": ["abdos", "epaules"],
+    "equipment": "poids_du_corps",
+    "loadMode": "duree",
+    "unilateral": true,
+    "consignes": [
+      "Allongé sur le côté, coude sous l’épaule.",
+      "Soulève le bassin pour aligner épaule, hanche et pied.",
+      "Maintiens la position, puis change de côté."
+    ],
+    "erreurs": ["Bassin qui s’affaisse.", "Épaule qui s’enfonce."],
+    "variantes": {
+      "plusFacile": ["planche"]
+    },
+    "mouvement": "gainage",
+    "impact": "faible"
+  },
+  {
+    "id": "dead_bug",
+    "nom": "Dead bug",
+    "muscles": ["abdos"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Sur le dos, bras tendus vers le plafond, genoux à 90°.",
+      "Descends le bras et la jambe opposés sans cambrer le bas du dos.",
+      "Reviens et alterne, lentement."
+    ],
+    "erreurs": ["Bas du dos qui se creuse.", "Aller trop vite."],
+    "variantes": {
+      "plusDifficile": ["planche"]
+    },
+    "mouvement": "gainage",
+    "impact": "faible"
+  },
+  {
+    "id": "pallof_press_elastique",
+    "nom": "Pallof press à l’élastique",
+    "muscles": ["abdos"],
+    "equipment": "elastique",
+    "loadMode": "reps_seules",
+    "unilateral": true,
+    "consignes": [
+      "Élastique ancré à hauteur de poitrine, tiens-le contre le sternum.",
+      "Tends les bras devant toi en résistant à la rotation.",
+      "Reviens contre le sternum, puis change de côté."
+    ],
+    "erreurs": ["Se laisser tourner vers l’ancrage.", "Haussements d’épaules."],
+    "variantes": {},
+    "mouvement": "gainage",
+    "impact": "faible"
+  },
+  {
+    "id": "bird_dog",
+    "nom": "Bird dog",
+    "muscles": ["abdos", "lombaires", "fessiers"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": true,
+    "consignes": [
+      "À quatre pattes, mains sous les épaules, genoux sous les hanches.",
+      "Tends le bras et la jambe opposés en gardant le bassin stable.",
+      "Reviens, puis alterne en contrôlant."
+    ],
+    "erreurs": ["Bassin qui bascule.", "Cambrer le bas du dos."],
+    "variantes": {},
+    "mouvement": "equilibre",
+    "impact": "faible"
+  },
+  {
+    "id": "equilibre_unipodal",
+    "nom": "Équilibre sur une jambe",
+    "muscles": ["mollets", "fessiers"],
+    "equipment": "poids_du_corps",
+    "loadMode": "duree",
+    "unilateral": true,
+    "consignes": [
+      "Tiens-toi près d’un mur ou d’une chaise pour te rattraper.",
+      "Lève un pied du sol et reste stable, regard fixe devant.",
+      "Change de jambe. Ferme les yeux seulement quand c’est facile et sans risque."
+    ],
+    "erreurs": ["Regarder ses pieds.", "Se crisper sur la jambe d’appui."],
+    "variantes": {},
+    "mouvement": "equilibre",
+    "impact": "faible"
+  },
+  {
+    "id": "crunch",
+    "nom": "Crunch",
+    "muscles": ["abdos"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Allongé, genoux fléchis, mains contre les tempes ou croisées sur la poitrine.",
+      "Enroule les épaules vers le bassin sans tirer sur la nuque.",
+      "Redescends lentement."
+    ],
+    "erreurs": ["Tirer sur la nuque avec les mains.", "Monter trop haut avec le buste."],
+    "variantes": {
+      "plusDifficile": ["releve_jambes"],
+      "confortArticulaire": ["dead_bug"]
+    },
+    "mouvement": "flexion_tronc",
+    "impact": "faible"
+  },
+  {
+    "id": "releve_jambes",
+    "nom": "Relevé de jambes allongé",
+    "muscles": ["abdos"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Allongé, bas du dos plaqué au sol, mains sous les fessiers.",
+      "Monte les jambes jusqu’à la verticale.",
+      "Redescends lentement sans cambrer."
+    ],
+    "erreurs": ["Cambrer le bas du dos.", "Balancer les jambes."],
+    "variantes": {
+      "plusFacile": ["crunch"],
+      "confortArticulaire": ["dead_bug"]
+    },
+    "mouvement": "flexion_tronc",
+    "impact": "faible"
+  },
+  {
+    "id": "crunch_poulie",
+    "nom": "Crunch à la poulie",
+    "muscles": ["abdos"],
+    "equipment": "machine",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "À genoux sous la poulie, corde tenue près du visage.",
+      "Enroule le buste vers le bassin en gardant les hanches fixes.",
+      "Reviens lentement sans relâcher la tension."
+    ],
+    "erreurs": ["Tirer avec les bras.", "Bouger les hanches."],
+    "variantes": {
+      "confortArticulaire": ["crunch"]
+    },
+    "mouvement": "flexion_tronc",
+    "impact": "faible"
+  },
+  {
+    "id": "russian_twist",
+    "nom": "Russian twist",
+    "muscles": ["abdos"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Assis, buste légèrement incliné, pieds au sol (ou levés pour durcir).",
+      "Tourne le buste d’un côté puis de l’autre en gardant le dos droit.",
+      "Garde un rythme lent et contrôlé."
+    ],
+    "erreurs": ["Tourner seulement les bras.", "Dos qui s’arrondit."],
+    "variantes": {
+      "plusDifficile": ["russian_twist_halteres"]
+    },
+    "mouvement": "rotation",
+    "impact": "faible"
+  },
+  {
+    "id": "russian_twist_halteres",
+    "nom": "Russian twist lesté",
+    "muscles": ["abdos"],
+    "equipment": "halteres",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Assis, buste incliné, un haltère tenu à deux mains.",
+      "Tourne le buste de chaque côté, regard sur le poids.",
+      "Garde le dos droit."
+    ],
+    "erreurs": ["Haltère trop lourd qui arrondit le dos.", "Balancer les bras."],
+    "variantes": {
+      "plusFacile": ["russian_twist"],
+      "confortArticulaire": ["bucheron_elastique"]
+    },
+    "mouvement": "rotation",
+    "impact": "faible"
+  },
+  {
+    "id": "bucheron_elastique",
+    "nom": "Bûcheron à l’élastique",
+    "muscles": ["abdos"],
+    "equipment": "elastique",
+    "loadMode": "reps_seules",
+    "unilateral": true,
+    "consignes": [
+      "Ancre l’élastique en hauteur sur le côté.",
+      "Tire en diagonale vers le bas, en tournant le buste.",
+      "Garde les bras presque tendus et reviens lentement."
+    ],
+    "erreurs": ["Tourner seulement les bras.", "Bassin qui bouge trop."],
+    "variantes": {},
+    "mouvement": "rotation",
+    "impact": "faible"
+  },
+  {
+    "id": "mollets_poids_du_corps",
+    "nom": "Montées sur pointes",
+    "muscles": ["mollets"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Debout, une main sur un support pour l’équilibre.",
+      "Monte sur la pointe des pieds au maximum.",
+      "Redescends lentement, talons sous le niveau du sol si possible sur une marche."
+    ],
+    "erreurs": ["Rebondir en bas.", "Plier les genoux pour tricher."],
+    "variantes": {
+      "plusDifficile": ["mollets_halteres"]
+    },
+    "mouvement": "mollets",
+    "impact": "faible"
+  },
+  {
+    "id": "mollets_halteres",
+    "nom": "Mollets debout aux haltères",
+    "muscles": ["mollets"],
+    "equipment": "halteres",
+    "loadMode": "charge_par_main",
+    "unilateral": false,
+    "consignes": [
+      "Haltères le long du corps, pointes de pieds sur une petite marche.",
+      "Monte haut sur la pointe et marque une pause.",
+      "Descends lentement en étirant les mollets."
+    ],
+    "erreurs": ["Rebondir sans contrôle.", "Plier les genoux."],
+    "variantes": {
+      "plusFacile": ["mollets_poids_du_corps"]
+    },
+    "mouvement": "mollets",
+    "impact": "faible"
+  },
+  {
+    "id": "mollets_machine",
+    "nom": "Mollets à la machine",
+    "muscles": ["mollets"],
+    "equipment": "machine",
+    "loadMode": "charge_totale",
+    "unilateral": false,
+    "consignes": [
+      "Épaules calées sous les supports, pointes sur la plateforme.",
+      "Monte le plus haut possible puis marque une pause.",
+      "Descends en étirant complètement."
+    ],
+    "erreurs": ["Amplitude trop courte.", "Plier les genoux."],
+    "variantes": {},
+    "mouvement": "mollets",
+    "impact": "faible"
+  },
+  {
+    "id": "burpees",
+    "nom": "Burpees",
+    "muscles": ["quadriceps", "pectoraux", "epaules", "abdos"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Descends en squat, pose les mains au sol et saute les pieds en arrière.",
+      "Fais une pompe si tu veux, puis ramène les pieds sous toi.",
+      "Saute en tendant le corps, puis réceptionne en douceur."
+    ],
+    "erreurs": ["Dos qui se creuse dans la position de planche.", "Réception raide."],
+    "variantes": {
+      "plusFacile": ["burpees_sans_saut"],
+      "sansImpact": ["burpees_sans_saut"]
+    },
+    "mouvement": "conditioning",
+    "impact": "eleve"
+  },
+  {
+    "id": "burpees_sans_saut",
+    "nom": "Burpees sans saut",
+    "muscles": ["quadriceps", "pectoraux", "epaules", "abdos"],
+    "equipment": "poids_du_corps",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Descends en squat, pose les mains au sol.",
+      "Recule un pied puis l’autre en planche, reviens un pied après l’autre.",
+      "Relève-toi en montant sur la pointe des pieds, sans sauter."
+    ],
+    "erreurs": ["Perdre le gainage en planche.", "Aller trop vite et perdre la technique."],
+    "variantes": {
+      "plusDifficile": ["burpees"]
+    },
+    "mouvement": "conditioning",
+    "impact": "faible"
+  },
+  {
+    "id": "mountain_climbers",
+    "nom": "Mountain climbers",
+    "muscles": ["abdos", "quadriceps", "epaules"],
+    "equipment": "poids_du_corps",
+    "loadMode": "duree",
+    "unilateral": false,
+    "consignes": [
+      "En position de pompe, mains sous les épaules.",
+      "Ramène les genoux vers la poitrine en alternant rapidement.",
+      "Garde le bassin bas et les épaules stables."
+    ],
+    "erreurs": ["Bassin qui monte.", "Mains qui glissent."],
+    "variantes": {
+      "sansImpact": ["mountain_climbers_lents"]
+    },
+    "mouvement": "conditioning",
+    "impact": "eleve"
+  },
+  {
+    "id": "mountain_climbers_lents",
+    "nom": "Mountain climbers lents",
+    "muscles": ["abdos", "quadriceps", "epaules"],
+    "equipment": "poids_du_corps",
+    "loadMode": "duree",
+    "unilateral": false,
+    "consignes": [
+      "En position de pompe, mains sous les épaules.",
+      "Ramène un genou vers la poitrine puis repose le pied avant de changer.",
+      "Garde le bassin bas et le gainage constant."
+    ],
+    "erreurs": ["Bassin qui monte.", "Rythme irrégulier."],
+    "variantes": {
+      "plusDifficile": ["mountain_climbers"]
+    },
+    "mouvement": "conditioning",
+    "impact": "faible"
+  },
+  {
+    "id": "jumping_jacks",
+    "nom": "Jumping jacks",
+    "muscles": ["mollets", "epaules", "quadriceps"],
+    "equipment": "poids_du_corps",
+    "loadMode": "duree",
+    "unilateral": false,
+    "consignes": [
+      "Saute en écartant jambes et bras, puis reviens pieds joints.",
+      "Réceptionne sur l’avant du pied, genoux souples.",
+      "Garde un rythme régulier."
+    ],
+    "erreurs": ["Réception sur jambes tendues.", "Épaules crispées."],
+    "variantes": {
+      "sansImpact": ["jacks_pas_lateral"]
+    },
+    "mouvement": "conditioning",
+    "impact": "eleve"
+  },
+  {
+    "id": "jacks_pas_lateral",
+    "nom": "Jacks sans impact (pas latéral)",
+    "muscles": ["mollets", "epaules", "quadriceps"],
+    "equipment": "poids_du_corps",
+    "loadMode": "duree",
+    "unilateral": false,
+    "consignes": [
+      "Fais un pas sur le côté en levant les bras.",
+      "Reviens au centre puis change de côté.",
+      "Garde un rythme régulier, sans sauter."
+    ],
+    "erreurs": ["Pas trop petit qui limite l’effort.", "Bras qui ne montent pas à l’épaule."],
+    "variantes": {
+      "plusDifficile": ["jumping_jacks"]
+    },
+    "mouvement": "conditioning",
+    "impact": "faible"
+  }
+]

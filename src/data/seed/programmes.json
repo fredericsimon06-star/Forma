@@ -1,0 +1,1163 @@
+[
+  {
+    "id": "full_body_3j",
+    "nom": "Full Body 3 jours",
+    "description": "Trois séances corps entier A/B/C qui alternent poids du corps, haltères et élastique. Idéal pour progresser régulièrement sans y passer la journée.",
+    "objectifs": ["prise_de_muscle", "remise_en_forme", "force"],
+    "niveaux": ["debutant", "intermediaire"],
+    "joursMin": 3,
+    "joursMax": 3,
+    "seances": [
+      {
+        "id": "A",
+        "nom": "Séance A",
+        "items": [
+          {
+            "exerciseId": "goblet_squat",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "pompes",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "rowing_halteres_unilateral",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "pont_fessier",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "planche",
+            "series": 3,
+            "repsMin": 30,
+            "repsMax": 45,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "nom": "Séance B",
+        "items": [
+          {
+            "exerciseId": "rdl_halteres",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "developpe_epaules_halteres",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "rowing_elastique",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "fentes_arriere",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "dead_bug",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "nom": "Séance C",
+        "items": [
+          {
+            "exerciseId": "fentes_marchees_halteres",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "developpe_sol_halteres",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "face_pull_elastique",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "pompes_pike",
+            "series": 3,
+            "repsMin": 6,
+            "repsMax": 10,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "curl_marteau",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 45,
+            "bloc": "superset"
+          },
+          {
+            "exerciseId": "extension_triceps_halteres",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 45,
+            "bloc": "superset"
+          },
+          {
+            "exerciseId": "planche_laterale",
+            "series": 2,
+            "repsMin": 20,
+            "repsMax": 30,
+            "reposS": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "debutant_2j",
+    "nom": "Débutant 2 jours",
+    "description": "Deux séances corps entier simples pour prendre de bonnes habitudes : peu de séries, des mouvements de base et du poids du corps pour commencer.",
+    "objectifs": ["remise_en_forme", "prise_de_muscle", "seche"],
+    "niveaux": ["debutant"],
+    "joursMin": 2,
+    "joursMax": 2,
+    "seances": [
+      {
+        "id": "A",
+        "nom": "Séance A",
+        "items": [
+          {
+            "exerciseId": "squat_chaise",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "pompes_genoux",
+            "series": 2,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "rowing_elastique",
+            "series": 2,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "pont_fessier",
+            "series": 2,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "planche",
+            "series": 2,
+            "repsMin": 20,
+            "repsMax": 30,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "nom": "Séance B",
+        "items": [
+          {
+            "exerciseId": "goblet_squat",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "developpe_sol_halteres",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "rowing_halteres_unilateral",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "rdl_halteres",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "dead_bug",
+            "series": 2,
+            "repsMin": 8,
+            "repsMax": 10,
+            "reposS": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "upper_lower_4j",
+    "nom": "Upper/Lower 4 jours",
+    "description": "Haut du corps et bas du corps en alternance, deux fois par semaine chacun. Charges plus lourdes à la barre et aux machines, avec du poids du corps en complément.",
+    "objectifs": ["prise_de_muscle", "force"],
+    "niveaux": ["intermediaire", "confirme"],
+    "joursMin": 4,
+    "joursMax": 4,
+    "seances": [
+      {
+        "id": "U1",
+        "nom": "Haut A",
+        "items": [
+          {
+            "exerciseId": "developpe_couche_barre",
+            "series": 4,
+            "repsMin": 6,
+            "repsMax": 8,
+            "reposS": 120
+          },
+          {
+            "exerciseId": "rowing_barre",
+            "series": 4,
+            "repsMin": 6,
+            "repsMax": 10,
+            "reposS": 120
+          },
+          {
+            "exerciseId": "developpe_epaules_halteres",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "tirage_vertical_poulie",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "curl_halteres",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60,
+            "bloc": "superset"
+          },
+          {
+            "exerciseId": "extension_triceps_elastique",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45,
+            "bloc": "superset"
+          }
+        ]
+      },
+      {
+        "id": "L1",
+        "nom": "Bas A",
+        "items": [
+          {
+            "exerciseId": "squat_barre",
+            "series": 4,
+            "repsMin": 6,
+            "repsMax": 8,
+            "reposS": 150
+          },
+          {
+            "exerciseId": "rdl_halteres",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 10,
+            "reposS": 120
+          },
+          {
+            "exerciseId": "fentes_marchees_halteres",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "leg_curl_machine",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "mollets_halteres",
+            "series": 4,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "planche",
+            "series": 3,
+            "repsMin": 30,
+            "repsMax": 45,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "U2",
+        "nom": "Haut B",
+        "items": [
+          {
+            "exerciseId": "developpe_militaire_barre",
+            "series": 4,
+            "repsMin": 6,
+            "repsMax": 8,
+            "reposS": 120
+          },
+          {
+            "exerciseId": "traction_assistee_machine",
+            "series": 4,
+            "repsMin": 6,
+            "repsMax": 10,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "developpe_machine_pectoraux",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "rowing_halteres_unilateral",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "elevations_laterales_halteres",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "pompes_diamant",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 15,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "L2",
+        "nom": "Bas B",
+        "items": [
+          {
+            "exerciseId": "souleve_de_terre",
+            "series": 4,
+            "repsMin": 5,
+            "repsMax": 6,
+            "reposS": 180
+          },
+          {
+            "exerciseId": "squat_bulgare",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 10,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "hip_thrust_barre",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "curl_ischios_glisse",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "mollets_machine",
+            "series": 4,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "releve_jambes",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 15,
+            "reposS": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ppl_5_6j",
+    "nom": "PPL 5-6 jours",
+    "description": "Poussée, tirage, jambes sur deux semaines types : cinq ou six séances par semaine pour les pratiquants expérimentés qui veulent un volume élevé.",
+    "objectifs": ["prise_de_muscle", "force"],
+    "niveaux": ["intermediaire", "confirme"],
+    "joursMin": 5,
+    "joursMax": 6,
+    "seances": [
+      {
+        "id": "PA",
+        "nom": "Poussée A",
+        "items": [
+          {
+            "exerciseId": "developpe_couche_barre",
+            "series": 4,
+            "repsMin": 6,
+            "repsMax": 8,
+            "reposS": 120
+          },
+          {
+            "exerciseId": "developpe_epaules_halteres",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "pompes_pieds_sureleves",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "elevations_laterales_halteres",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "extension_triceps_halteres",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          }
+        ]
+      },
+      {
+        "id": "TA",
+        "nom": "Tirage A",
+        "items": [
+          {
+            "exerciseId": "traction",
+            "series": 4,
+            "repsMin": 6,
+            "repsMax": 10,
+            "reposS": 120
+          },
+          {
+            "exerciseId": "rowing_barre",
+            "series": 4,
+            "repsMin": 6,
+            "repsMax": 10,
+            "reposS": 120
+          },
+          {
+            "exerciseId": "face_pull_elastique",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "curl_halteres",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "curl_marteau",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          }
+        ]
+      },
+      {
+        "id": "JA",
+        "nom": "Jambes A",
+        "items": [
+          {
+            "exerciseId": "squat_barre",
+            "series": 4,
+            "repsMin": 6,
+            "repsMax": 8,
+            "reposS": 150
+          },
+          {
+            "exerciseId": "rdl_halteres",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 120
+          },
+          {
+            "exerciseId": "fentes_marchees_halteres",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "leg_curl_machine",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "mollets_machine",
+            "series": 4,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "PB",
+        "nom": "Poussée B",
+        "items": [
+          {
+            "exerciseId": "developpe_militaire_barre",
+            "series": 4,
+            "repsMin": 5,
+            "repsMax": 8,
+            "reposS": 120
+          },
+          {
+            "exerciseId": "developpe_sol_halteres",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "pompes_diamant",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "elevations_laterales_elastique",
+            "series": 3,
+            "repsMin": 15,
+            "repsMax": 20,
+            "reposS": 30
+          },
+          {
+            "exerciseId": "extension_triceps_elastique",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "TB",
+        "nom": "Tirage B",
+        "items": [
+          {
+            "exerciseId": "tirage_vertical_poulie",
+            "series": 4,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "rowing_halteres_unilateral",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "superman_y",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "curl_elastique",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "planche",
+            "series": 3,
+            "repsMin": 30,
+            "repsMax": 45,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "JB",
+        "nom": "Jambes B",
+        "items": [
+          {
+            "exerciseId": "souleve_de_terre",
+            "series": 3,
+            "repsMin": 5,
+            "repsMax": 6,
+            "reposS": 180
+          },
+          {
+            "exerciseId": "presse_cuisses",
+            "series": 4,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "hip_thrust_barre",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "squat_bulgare_poids_du_corps",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "crunch",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seche_3j",
+    "nom": "Sèche 3 jours",
+    "description": "Trois séances en circuit à repos courts, avec un finisher chronométré. Pensé pour dépenser de l’énergie tout en gardant la masse musculaire. Rappel : jamais de déficit extrême.",
+    "objectifs": ["seche"],
+    "niveaux": ["debutant", "intermediaire"],
+    "joursMin": 3,
+    "joursMax": 3,
+    "seances": [
+      {
+        "id": "A",
+        "nom": "Séance A",
+        "items": [
+          {
+            "exerciseId": "goblet_squat",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45,
+            "bloc": "circuit"
+          },
+          {
+            "exerciseId": "pompes",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 15,
+            "reposS": 45,
+            "bloc": "circuit"
+          },
+          {
+            "exerciseId": "rowing_halteres_unilateral",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45,
+            "bloc": "circuit"
+          },
+          {
+            "exerciseId": "pont_fessier_halteres",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45,
+            "bloc": "circuit"
+          },
+          {
+            "exerciseId": "mountain_climbers",
+            "series": 3,
+            "repsMin": 30,
+            "repsMax": 40,
+            "reposS": 30,
+            "bloc": "finisher"
+          },
+          {
+            "exerciseId": "jumping_jacks",
+            "series": 3,
+            "repsMin": 30,
+            "repsMax": 40,
+            "reposS": 30,
+            "bloc": "finisher"
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "nom": "Séance B",
+        "items": [
+          {
+            "exerciseId": "rdl_halteres",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45,
+            "bloc": "circuit"
+          },
+          {
+            "exerciseId": "developpe_epaules_halteres",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 15,
+            "reposS": 45,
+            "bloc": "circuit"
+          },
+          {
+            "exerciseId": "rowing_elastique",
+            "series": 3,
+            "repsMin": 15,
+            "repsMax": 15,
+            "reposS": 45,
+            "bloc": "circuit"
+          },
+          {
+            "exerciseId": "fentes_arriere",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45,
+            "bloc": "circuit"
+          },
+          {
+            "exerciseId": "burpees",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 30,
+            "bloc": "finisher"
+          },
+          {
+            "exerciseId": "planche",
+            "series": 3,
+            "repsMin": 30,
+            "repsMax": 45,
+            "reposS": 30
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "nom": "Séance C",
+        "items": [
+          {
+            "exerciseId": "squat_poids_du_corps",
+            "series": 3,
+            "repsMin": 15,
+            "repsMax": 20,
+            "reposS": 40,
+            "bloc": "circuit"
+          },
+          {
+            "exerciseId": "developpe_sol_halteres",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 15,
+            "reposS": 45,
+            "bloc": "circuit"
+          },
+          {
+            "exerciseId": "tirage_vertical_elastique",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45,
+            "bloc": "circuit"
+          },
+          {
+            "exerciseId": "pompes_pike",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 45,
+            "bloc": "circuit"
+          },
+          {
+            "exerciseId": "mountain_climbers",
+            "series": 3,
+            "repsMin": 30,
+            "repsMax": 40,
+            "reposS": 30,
+            "bloc": "finisher"
+          },
+          {
+            "exerciseId": "jumping_jacks",
+            "series": 3,
+            "repsMin": 30,
+            "repsMax": 40,
+            "reposS": 30,
+            "bloc": "finisher"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haut_du_corps_domicile",
+    "nom": "Haut du corps à domicile",
+    "description": "Trois séances haut du corps sans salle : poids du corps et élastiques seulement, avec une table solide pour le rowing inversé.",
+    "objectifs": ["prise_de_muscle", "remise_en_forme"],
+    "niveaux": ["debutant", "intermediaire"],
+    "joursMin": 3,
+    "joursMax": 3,
+    "seances": [
+      {
+        "id": "A",
+        "nom": "Séance A",
+        "items": [
+          {
+            "exerciseId": "pompes",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "rowing_inverse_table",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "developpe_epaules_elastique",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "rowing_elastique",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "planche",
+            "series": 3,
+            "repsMin": 30,
+            "repsMax": 45,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "nom": "Séance B",
+        "items": [
+          {
+            "exerciseId": "pompes_elastique",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "tirage_vertical_elastique",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "pompes_pike",
+            "series": 3,
+            "repsMin": 6,
+            "repsMax": 10,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "face_pull_elastique",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "superman_y",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "nom": "Séance C",
+        "items": [
+          {
+            "exerciseId": "pompes_diamant",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "curl_elastique",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45,
+            "bloc": "superset"
+          },
+          {
+            "exerciseId": "extension_triceps_elastique",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45,
+            "bloc": "superset"
+          },
+          {
+            "exerciseId": "elevations_laterales_elastique",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "pallof_press_elastique",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "dead_bug",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fessiers_abdos",
+    "nom": "Fessiers & abdos",
+    "description": "Trois séances ciblées fessiers, jambes et sangle abdominale, avec haltères, élastique et poids du corps.",
+    "objectifs": ["remise_en_forme", "prise_de_muscle"],
+    "niveaux": ["debutant", "intermediaire"],
+    "joursMin": 2,
+    "joursMax": 3,
+    "seances": [
+      {
+        "id": "A",
+        "nom": "Fessiers",
+        "items": [
+          {
+            "exerciseId": "pont_fessier_halteres",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 15,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "fentes_marchees_halteres",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "charniere_unipodale",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "pont_fessier_unipodal",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "mollets_poids_du_corps",
+            "series": 3,
+            "repsMin": 15,
+            "repsMax": 20,
+            "reposS": 30
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "nom": "Abdos & gainage",
+        "items": [
+          {
+            "exerciseId": "planche",
+            "series": 3,
+            "repsMin": 30,
+            "repsMax": 45,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "planche_laterale",
+            "series": 3,
+            "repsMin": 20,
+            "repsMax": 30,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "dead_bug",
+            "series": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "releve_jambes",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 15,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "russian_twist_halteres",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 16,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "bucheron_elastique",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "nom": "Jambes & fessiers",
+        "items": [
+          {
+            "exerciseId": "goblet_squat",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "squat_bulgare_poids_du_corps",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "curl_ischios_glisse",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "pont_fessier",
+            "series": 3,
+            "repsMin": 15,
+            "repsMax": 20,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "bird_dog",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 45
+          }
+        ]
+      }
+    ]
+  }
+]

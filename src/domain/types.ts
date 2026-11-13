@@ -32,6 +32,10 @@ export interface Exercise {
   };
   mouvement: string;
   impact: 'faible' | 'eleve';
+  /** Accessoires indispensables (barre de traction, banc). */
+  accessoires?: Accessoire[];
+  /** Exercice créé par l'utilisateur. */
+  personnalise?: boolean;
 }
 export interface SetLog {
   reps?: number;
@@ -68,4 +72,23 @@ export interface WorkoutSession {
   templateId?: string;
   items: { exerciseId: string; sets: SetLog[]; note?: string }[];
   finished: boolean;
+}
+
+export interface SeanceProgramme {
+  id: string;
+  nom: string;
+  items: SessionTemplateItem[];
+}
+
+/** Programme : séances types (A, B, C…) jouées en cycle de 4 semaines répétable. */
+export interface Programme {
+  id: string;
+  nom: string;
+  description: string;
+  objectifs: Objectif[];
+  niveaux: Level[];
+  joursMin: number;
+  joursMax: number;
+  seances: SeanceProgramme[];
+  personnalise?: boolean;
 }

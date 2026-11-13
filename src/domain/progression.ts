@@ -1,5 +1,6 @@
 import { CONFIG, type ConfigAdaptation } from './config';
-import type { AgeBand, Equipment, Exercise, SessionTemplateItem, SetLog } from './types';
+import { exerciceDisponible } from './disponibilite';
+import type { Accessoire, AgeBand, Equipment, Exercise, SessionTemplateItem, SetLog } from './types';
 
 export type RaisonMaintien =
   | 'aucune_serie'
@@ -53,11 +54,11 @@ function toutesAuMax(item: SessionTemplateItem, exercise: Exercise, faites: SetL
 function variantePlusDifficile(
   exercise: Exercise,
   catalogue: Readonly<Record<string, Exercise>>,
-  materiel: Equipment[],
+  dispo: { materiel: Equipment[]; accessoires: Accessoire[] },
 ): string | undefined {
   return (exercise.variantes.plusDifficile ?? []).find((id) => {
     const v = catalogue[id];
-    return v !== undefined && (v.equipment === 'poids_du_corps' || materiel.includes(v.equipment));
+    return v !== undefined && exerciceDisponible(v, dispo);
   });
 }
 
@@ -67,6 +68,8 @@ export interface EntreeProgression {
   sets: SetLog[];
   bande: AgeBand;
   materiel: Equipment[];
+  /** Accessoires disponibles (barre de traction, banc). Absent = aucun. */
+  accessoires?: Accessoire[];
   catalogue: Readonly<Record<string, Exercise>>;
   config?: ConfigAdaptation;
 }
@@ -103,7 +106,10 @@ export function proposerProgression(e: EntreeProgression): Suggestion {
     return { type: 'augmenter_charge', chargeKg: ref + pas, deltaKg: pas };
   }
 
-  const variante = variantePlusDifficile(e.exercise, e.catalogue, e.materiel);
+  const variante = variantePlusDifficile(e.exercise, e.catalogue, {
+    materiel: e.materiel,
+    accessoires: e.accessoires ?? [],
+  });
   if (variante) return { type: 'variante_plus_difficile', exerciseId: variante };
   if (e.exercise.loadMode === 'duree')
     return { type: 'augmenter_duree', dureeS: e.item.repsMax + config.incrementDureeS };

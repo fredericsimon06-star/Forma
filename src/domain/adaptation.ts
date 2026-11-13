@@ -1,7 +1,8 @@
 import { ageBand } from './age';
 import { CONFIG, type ConfigAdaptation } from './config';
+import { exerciceDisponible } from './disponibilite';
 import { doitAssouplir, zonesAlerte } from './ressenti';
-import type { AgeBand, Equipment, Exercise, Profile, Ressenti, SessionTemplateItem, ZoneGene } from './types';
+import type { AgeBand, Exercise, Profile, Ressenti, SessionTemplateItem, ZoneGene } from './types';
 
 export const BANDES: readonly AgeBand[] = ['18-29', '30-39', '40-49', '50-59', '60+'];
 export type Catalogue = Readonly<Record<string, Exercise>>;
@@ -88,9 +89,6 @@ export function estLourd(exercise: Exercise, item: SessionTemplateItem): boolean
   return exercise.equipment !== 'poids_du_corps' && exercise.equipment !== 'elastique' && item.repsMax <= 8;
 }
 
-const disponible = (ex: Exercise, materiel: Equipment[]) =>
-  ex.equipment === 'poids_du_corps' || materiel.includes(ex.equipment);
-
 /** Estimation simple : échauffement + séries × (temps de travail + repos). */
 export function estimerDureeMin(
   items: SessionTemplateItem[],
@@ -173,7 +171,7 @@ export function adapterSeance(
   const trouver = (ids: string[] | undefined) =>
     (ids ?? [])
       .map((id) => catalogue[id])
-      .find((v): v is Exercise => v !== undefined && disponible(v, profil.materiel) && !presents.has(v.id));
+      .find((v): v is Exercise => v !== undefined && exerciceDisponible(v, profil) && !presents.has(v.id));
   items = items.map((item) => {
     const ex = catalogue[item.exerciseId];
     if (!ex) return item;
@@ -219,7 +217,7 @@ export function adapterSeance(
   if (p.exerciceEquilibre && !items.some((i) => estEquilibre(i.exerciseId))) {
     const cand = config.equilibre.mouvements
       .flatMap((m) => Object.values(catalogue).filter((e) => e.mouvement === m))
-      .find((e) => disponible(e, profil.materiel) && !presents.has(e.id));
+      .find((e) => exerciceDisponible(e, profil) && !presents.has(e.id));
     if (cand) {
       const [mn, mx] = cand.loadMode === 'duree' ? config.equilibre.dureeS : config.equilibre.reps;
       items.push({
