@@ -23,7 +23,7 @@ Vite + React 18 + TypeScript strict + Tailwind ; React Router ; Zustand ; Dexie 
 À chaque jalon : lint + typecheck + tests, corriger, commit. Ne pas passer au suivant si les tests échouent. Relire ce fichier à chaque jalon.
 
 ## Jalons
-1 Socle ✅ · 2 Onboarding ✅ · 3 Domaine ✅ (progression, adaptation, 1RM, volume) · 4 Exercices + programmes · 5 Accueil + séance mixte · 6 Progression/export · 7 Nutrition · 8 Réglages/RGPD/a11y/Lighthouse · 9 E2E Playwright · 10 (optionnel) Supabase
+1 Socle ✅ · 2 Onboarding ✅ · 3 Domaine ✅ (progression, adaptation, 1RM, volume) · 4 Exercices + programmes ✅ · 5 Accueil + séance mixte · 6 Progression/export · 7 Nutrition · 8 Réglages/RGPD/a11y/Lighthouse · 9 E2E Playwright · 10 (optionnel) Supabase
 
 ## Domaine (jalon 3) — à relire avant les jalons 4 et 5
 - `src/data/config-adaptation.json` : toutes les valeurs d'adaptation (échauffement, repos, volume, deload, paliers, seuils de ressenti…), validées par zod au chargement (`domain/config.ts`). On les change sans toucher au code.
@@ -37,3 +37,11 @@ Look « sport éditorial » demandé par l'utilisateur, qui remplace la palette 
 - Typographies auto-hébergées : Barlow Condensed (titres, chiffres, boutons ; h1 en italique majuscule) et Inter (texte). Manrope n'est plus utilisée.
 - Composants : `.hero` (bandeau encre à diagonales), `.slash`, `.carte`, `.btn-principal`, `.btn-secondaire`, `ui/Choix.tsx` (cartes à cocher), `ui/TabBar.tsx` (barre flottante), `ui/Icones.tsx` (icônes linéaires originales).
 - Garder : zones tactiles ≥ 48 px, contraste AA, `prefers-reduced-motion`, mode sombre complet.
+
+## Bibliothèque (jalon 4) — à relire avant le jalon 5
+- Seed en JSON, validé par zod au chargement et par les tests : `src/data/seed/exercices.json` (78 exercices) et `programmes.json` (7 programmes). Pour ajouter un exercice ou un programme : éditer le JSON puis lancer `npm test` (identifiants uniques, 3 à 5 consignes, variantes existantes, un équivalent poids du corps par mouvement…).
+- Les données de l'utilisateur sont dans Dexie (v2) : exercices perso (`exercises`), programmes perso (`programs`), notes et liens vidéo (`fichesPerso`). Le seed reste dans le code. Accès via `data/bibliotheque.ts` (repository) et `stores/bibliotheque.ts` (`useCatalogue()`, `useProgrammes()`).
+- `domain/disponibilite.ts` : un exercice est réalisable selon matériel ET accessoires (banc, barre de traction). Utilisé par l'adaptation, la progression, la recherche et les filtres.
+- Remplacement inter-matériel : `alternativesMemeMouvement` (même `mouvement`, autre matériel). Chaque mouvement a une version poids du corps sans accessoire (testé), ce qui prépare le bouton « Pas de matériel aujourd'hui ».
+- Aucun lien vidéo n'est fourni : champ vide modifiable, uniquement http(s), ouvert avec `rel="noopener noreferrer"`.
+- Routes : `/programmes` (liste), `/programmes/:id`, `/programmes/nouveau`, `/programmes/:id/modifier`, `/programmes/exercices`, `/programmes/exercices/:id`, `/programmes/exercices/nouveau`.

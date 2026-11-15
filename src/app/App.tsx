@@ -9,7 +9,27 @@ const Onboarding = lazy(() =>
 );
 const Aujourdhui = lazy(() => import('@/features/pages').then((m) => ({ default: m.Aujourdhui })));
 const Seance = lazy(() => import('@/features/pages').then((m) => ({ default: m.Seance })));
-const Programmes = lazy(() => import('@/features/pages').then((m) => ({ default: m.Programmes })));
+const AvecBibliotheque = lazy(() =>
+  import('@/features/programs/AvecBibliotheque').then((m) => ({ default: m.AvecBibliotheque })),
+);
+const ProgrammesPage = lazy(() =>
+  import('@/features/programs/ProgrammesPage').then((m) => ({ default: m.ProgrammesPage })),
+);
+const ProgrammeDetail = lazy(() =>
+  import('@/features/programs/ProgrammeDetail').then((m) => ({ default: m.ProgrammeDetail })),
+);
+const ProgrammeEditor = lazy(() =>
+  import('@/features/programs/ProgrammeEditor').then((m) => ({ default: m.ProgrammeEditor })),
+);
+const ExercicesPage = lazy(() =>
+  import('@/features/exercises/ExercicesPage').then((m) => ({ default: m.ExercicesPage })),
+);
+const ExerciceDetail = lazy(() =>
+  import('@/features/exercises/ExerciceDetail').then((m) => ({ default: m.ExerciceDetail })),
+);
+const ExerciceForm = lazy(() =>
+  import('@/features/exercises/ExerciceForm').then((m) => ({ default: m.ExerciceForm })),
+);
 const Progression = lazy(() => import('@/features/pages').then((m) => ({ default: m.Progression })));
 const Reglages = lazy(() => import('@/features/pages').then((m) => ({ default: m.Reglages })));
 
@@ -54,7 +74,15 @@ export function App() {
           >
             <Route path="/" element={<Aujourdhui />} />
             <Route path="/seance" element={<Seance />} />
-            <Route path="/programmes" element={<Programmes />} />
+            <Route path="/programmes" element={<AvecBibliotheque />}>
+              <Route index element={<ProgrammesPage />} />
+              <Route path="nouveau" element={<ProgrammeEditor />} />
+              <Route path="exercices" element={<ExercicesPage />} />
+              <Route path="exercices/nouveau" element={<ExerciceForm />} />
+              <Route path="exercices/:id" element={<ExerciceDetail />} />
+              <Route path=":id" element={<ProgrammeDetail />} />
+              <Route path=":id/modifier" element={<ProgrammeEditor />} />
+            </Route>
             <Route path="/progression" element={<Progression />} />
             <Route path="/reglages" element={<Reglages />} />
           </Route>

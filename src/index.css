@@ -81,6 +81,12 @@
       transparent 76%
     );
   }
+  .champ {
+    @apply min-h-12 w-full rounded-forma border-2 border-texte/15 bg-carte px-3 font-texte text-base text-texte;
+  }
+  .etiquette {
+    @apply mb-1 block font-titre text-sm font-bold uppercase tracking-[0.12em] text-texte/70;
+  }
   .slash {
     @apply h-1.5 w-14 -skew-x-12 rounded-sm bg-accent;
   }

@@ -1,17 +1,8 @@
 import type { SVGProps } from 'react';
 import { fr } from '@/i18n/fr';
 import { useTheme, type Theme } from '@/stores/theme';
-import { IconeAujourdhui, IconeProgression, IconeProgrammes, IconeSeance } from '@/ui/Icones';
-
-function EnTete({ titre }: { titre: string }) {
-  return (
-    <header className="mb-5">
-      <p className="font-titre text-sm font-bold uppercase tracking-[0.25em] text-accent">{fr.app.nom}</p>
-      <h1 className="text-5xl">{titre}</h1>
-      <div className="slash mt-3" />
-    </header>
-  );
-}
+import { EnTete } from '@/ui/EnTete';
+import { IconeAujourdhui, IconeProgression, IconeSeance } from '@/ui/Icones';
 
 function Page({
   titre,
@@ -37,7 +28,6 @@ function Page({
 
 export const Aujourdhui = () => <Page {...fr.pages.aujourdhui} Icone={IconeAujourdhui} />;
 export const Seance = () => <Page {...fr.pages.seance} Icone={IconeSeance} />;
-export const Programmes = () => <Page {...fr.pages.programmes} Icone={IconeProgrammes} />;
 export const Progression = () => <Page {...fr.pages.progression} Icone={IconeProgression} />;
 
 export function Reglages() {

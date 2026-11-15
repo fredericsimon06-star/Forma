@@ -1,14 +1,15 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { Exercise, Profile, WorkoutSession } from '@/domain/types';
+import type { Exercise, Profile, Programme, WorkoutSession } from '@/domain/types';
+
+/** Note personnelle et lien vidéo choisis par l'utilisateur pour un exercice (du catalogue ou à lui). */
+export interface FichePerso {
+  exerciseId: string;
+  note?: string;
+  videoUrl?: string;
+}
 
 export interface ProfileRow extends Profile {
   id: 'moi';
-}
-export interface ProgramRow {
-  id: string;
-  nom: string;
-  items: unknown[];
-  personnalise: boolean;
 }
 export interface BodyMetricRow {
   id?: number;
@@ -20,7 +21,8 @@ export interface BodyMetricRow {
 export class FormaDB extends Dexie {
   profile!: EntityTable<ProfileRow, 'id'>;
   exercises!: EntityTable<Exercise, 'id'>;
-  programs!: EntityTable<ProgramRow, 'id'>;
+  programs!: EntityTable<Programme, 'id'>;
+  fichesPerso!: EntityTable<FichePerso, 'exerciseId'>;
   sessions!: EntityTable<WorkoutSession, 'id'>;
   bodyMetrics!: EntityTable<BodyMetricRow, 'id'>;
 
@@ -33,6 +35,8 @@ export class FormaDB extends Dexie {
       sessions: 'id, date',
       bodyMetrics: '++id, date',
     });
+    // v2 : notes et liens vidéo personnels (les exercices et programmes perso utilisent les tables existantes)
+    this.version(2).stores({ fichesPerso: 'exerciseId' });
   }
 
   /** Suppression totale des données (droit à l'effacement). */

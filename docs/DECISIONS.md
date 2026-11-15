@@ -36,3 +36,17 @@
 - **Contraste** : en mode clair le volt est illisible sur fond crème ; le bouton principal et les choix sélectionnés y sont donc encre avec texte volt, et inversement en mode sombre. Le volt sert de texte seulement sur fond encre.
 - **Onboarding** : numéro d'étape en grand (le texte « Étape n sur 5 » reste lu par les lecteurs d'écran), progression en 5 segments inclinés, pied de page opaque collant, choix du nombre de séances par chiffres seuls dans un groupe nommé « Séances par semaine ».
 - **Icône de l'app et couleurs de la PWA** mises à jour (encre et volt).
+
+## Jalon 4 — Bibliothèque d'exercices et programmes
+- **Volume du seed** : 78 exercices (minimum demandé : 60) et 7 programmes complets (minimum : 4) : Full Body 3 jours A/B/C, Débutant 2 jours, Upper/Lower 4 jours, PPL 5-6 jours, Sèche 3 jours, Haut du corps à domicile, Fessiers & abdos. Les 6 programmes recommandés par l'onboarding existent tous.
+- **Contenu rédigé par l'assistant** : consignes et erreurs fréquentes sont des textes originaux, volontairement prudents. Ils doivent être relus par un coach ou un kinésithérapeute avant une mise en production publique.
+- **Pas de vidéo inventée** : aucun `videoUrl` dans le seed. Le champ est modifiable (placeholder « à remplacer »), limité à http(s).
+- **Accessoires** : `Exercise.accessoires` (banc, barre de traction) s'ajoute au modèle de la spec, car le matériel seul ne dit pas si un exercice est réalisable. Un exercice sans accessoire est toujours disponible pour le poids du corps.
+- **Programmes mixtes** : chaque programme combine au moins deux types de matériel (testé). « Haut du corps à domicile » n'utilise que poids du corps et élastique.
+- **Cycle de 4 semaines** : les séances se suivent dans l'ordre et reprennent au début (PPL à 5 jours : la rotation continue d'une semaine à l'autre). Le nombre de jours se choisit dans la plage du programme.
+- **Données** : le seed reste dans le code ; seules les données de l'utilisateur vont dans Dexie (schéma v2, table `fichesPerso`). L'effacement total les supprime aussi (testé).
+- **Fiche perso** : le lien vidéo d'un exercice créé passe aussi par la fiche, pour pouvoir le modifier ou l'effacer comme pour les autres.
+- **Programmes du catalogue non modifiables** : on les duplique en programme personnalisé. Un exercice perso utilisé par un programme perso ne peut pas être supprimé.
+- **Éditeur** : glisser-déposer (dnd-kit, poignée) et boutons monter/descendre pour le clavier et le tactile. Les nombres sont validés à la sortie du champ. Le « matériel par exercice » se règle en remplaçant l'exercice par une alternative du même mouvement. Les blocs superset, circuit et finisher des programmes du catalogue sont conservés mais pas encore éditables.
+- **Adaptation visible** : la page d'un programme montre chaque séance adaptée au profil, avec la pastille « Adaptée à ton profil » et le détail des explications.
+- **Dépendances** : `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities` (versions figées, `npm audit` sans vulnérabilité haute).
