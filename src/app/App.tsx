@@ -7,8 +7,12 @@ import { onboardingPasse, useProfil } from '@/stores/profile';
 const Onboarding = lazy(() =>
   import('@/features/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })),
 );
-const Aujourdhui = lazy(() => import('@/features/pages').then((m) => ({ default: m.Aujourdhui })));
-const Seance = lazy(() => import('@/features/pages').then((m) => ({ default: m.Seance })));
+const Aujourdhui = lazy(() =>
+  import('@/features/accueil/AccueilPage').then((m) => ({ default: m.AujourdhuiPage })),
+);
+const Seance = lazy(() =>
+  import('@/features/seance/SeancePage').then((m) => ({ default: m.SeancePage })),
+);
 const AvecBibliotheque = lazy(() =>
   import('@/features/programs/AvecBibliotheque').then((m) => ({ default: m.AvecBibliotheque })),
 );
@@ -30,7 +34,7 @@ const ExerciceDetail = lazy(() =>
 const ExerciceForm = lazy(() =>
   import('@/features/exercises/ExerciceForm').then((m) => ({ default: m.ExerciceForm })),
 );
-const Progression = lazy(() => import('@/features/pages').then((m) => ({ default: m.Progression })));
+const Progression = lazy(() => import('@/features/progress/Progression').then((m) => ({ default: m.Progression })));
 const Reglages = lazy(() => import('@/features/pages').then((m) => ({ default: m.Reglages })));
 
 /** Sans profil et sans choix de passer l'onboarding, on envoie vers l'accueil de configuration. */
@@ -42,7 +46,9 @@ function GardeProfil({ children }: { children: ReactNode }) {
     void charger();
   }, [charger]);
   if (statut === 'chargement') return <p className="p-4">{fr.commun.chargement}</p>;
-  if (!profil && !onboardingPasse()) return <Navigate to="/bienvenue" replace />;
+  const onboardingDone = onboardingPasse();
+  console.log('GardeProfil:', { statut, profil: !!profil, onboardingDone });
+  if (!profil && !onboardingDone) return <Navigate to="/bienvenue" replace />;
   return children;
 }
 

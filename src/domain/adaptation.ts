@@ -160,7 +160,8 @@ export function adapterSeance(
   if (assouplir) exPreambule.push({ code: 'assouplissement_ressenti' });
 
   // 1. Niveau : plafond de séries par exercice
-  const { seriesMax } = config.niveaux[profil.level];
+  const levelConfig = config.niveaux[profil.level];
+  const seriesMax = levelConfig?.seriesMax ?? 3;
   let items: ItemAdapte[] = modele.map((i) => ({ ...i, series: Math.min(i.series, seriesMax) }));
   if (items.some((i, k) => i.series !== modele[k]?.series)) exPreambule.push({ code: 'series_plafonnees' });
 

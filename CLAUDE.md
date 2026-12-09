@@ -23,7 +23,7 @@ Vite + React 18 + TypeScript strict + Tailwind ; React Router ; Zustand ; Dexie 
 À chaque jalon : lint + typecheck + tests, corriger, commit. Ne pas passer au suivant si les tests échouent. Relire ce fichier à chaque jalon.
 
 ## Jalons
-1 Socle ✅ · 2 Onboarding ✅ · 3 Domaine ✅ (progression, adaptation, 1RM, volume) · 4 Exercices + programmes ✅ · 5 Accueil + séance mixte · 6 Progression/export · 7 Nutrition · 8 Réglages/RGPD/a11y/Lighthouse · 9 E2E Playwright · 10 (optionnel) Supabase
+1 Socle ✅ · 2 Onboarding ✅ · 3 Domaine ✅ (progression, adaptation, 1RM, volume) · 4 Exercices + programmes ✅ · 5 Accueil + séance mixte ✅ · 6 Progression/export ✅ · 7 Nutrition · 8 Réglages/RGPD/a11y/Lighthouse · 9 E2E Playwright · 10 (optionnel) Supabase
 
 ## Domaine (jalon 3) — à relire avant les jalons 4 et 5
 - `src/data/config-adaptation.json` : toutes les valeurs d'adaptation (échauffement, repos, volume, deload, paliers, seuils de ressenti…), validées par zod au chargement (`domain/config.ts`). On les change sans toucher au code.
