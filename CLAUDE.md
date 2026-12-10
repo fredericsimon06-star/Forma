@@ -23,7 +23,7 @@ Vite + React 18 + TypeScript strict + Tailwind ; React Router ; Zustand ; Dexie 
 À chaque jalon : lint + typecheck + tests, corriger, commit. Ne pas passer au suivant si les tests échouent. Relire ce fichier à chaque jalon.
 
 ## Jalons
-1 Socle ✅ · 2 Onboarding ✅ · 3 Domaine ✅ (progression, adaptation, 1RM, volume) · 4 Exercices + programmes ✅ · 5 Accueil + séance mixte ✅ · 6 Progression/export ✅ · 7 Nutrition · 8 Réglages/RGPD/a11y/Lighthouse · 9 E2E Playwright · 10 (optionnel) Supabase
+1 Socle ✅ · 2 Onboarding ✅ · 3 Domaine ✅ (progression, adaptation, 1RM, volume) · 4 Exercices + programmes ✅ · 5 Accueil + séance mixte ✅ · 6 Progression/export ✅ · 7 Nutrition ✅ · 8 Réglages/RGPD/a11y/Lighthouse · 9 E2E Playwright · 10 (optionnel) Supabase
 
 ## Domaine (jalon 3) — à relire avant les jalons 4 et 5
 - `src/data/config-adaptation.json` : toutes les valeurs d'adaptation (échauffement, repos, volume, deload, paliers, seuils de ressenti…), validées par zod au chargement (`domain/config.ts`). On les change sans toucher au code.
@@ -45,3 +45,11 @@ Look « sport éditorial » demandé par l'utilisateur, qui remplace la palette 
 - Remplacement inter-matériel : `alternativesMemeMouvement` (même `mouvement`, autre matériel). Chaque mouvement a une version poids du corps sans accessoire (testé), ce qui prépare le bouton « Pas de matériel aujourd'hui ».
 - Aucun lien vidéo n'est fourni : champ vide modifiable, uniquement http(s), ouvert avec `rel="noopener noreferrer"`.
 - Routes : `/programmes` (liste), `/programmes/:id`, `/programmes/nouveau`, `/programmes/:id/modifier`, `/programmes/exercices`, `/programmes/exercices/:id`, `/programmes/exercices/nouveau`.
+
+## Nutrition (jalon 7) — à relire avant le jalon 8
+- `domain/nutrition.ts` : logique pure (BMR Mifflin-St Jeor, TDEE, calories cibles, macros). Constantes : `PAL`, `AJUSTEMENT_OBJECTIF`, `REPARTITION_MACROS_DEFAUT`, `PROTEINES_PAR_KG`.
+- `data/nutrition.ts` : `NutritionRepository` + implémentation Dexie (tables `aliments`, `repas`, `nutritionObjectifs`). DB v3.
+- `stores/nutrition.ts` : `useAliments`, `useRepas`, `useObjectifsNutrition`, `useCatalogueAliments`, `TYPES_REPAS`.
+- `features/nutrition/NutritionPage.tsx` : vue quotidienne 4 repas, barres progression macros vs objectifs, ajout aliments perso.
+- i18n complet dans `fr.ts` (nutrition.titre, vide, repas, objectifs, macros, aliment, statuts).
+- Route `/nutrition` + onglet TabBar avec `IconeNutrition`.
