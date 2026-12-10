@@ -35,7 +35,9 @@ const ExerciceForm = lazy(() =>
   import('@/features/exercises/ExerciceForm').then((m) => ({ default: m.ExerciceForm })),
 );
 const Progression = lazy(() => import('@/features/progress/Progression').then((m) => ({ default: m.Progression })));
-const Reglages = lazy(() => import('@/features/pages').then((m) => ({ default: m.Reglages })));
+const Reglages = lazy(() =>
+  import('@/features/reglages/ReglagesPage').then((m) => ({ default: m.ReglagesPage })),
+);
 const Nutrition = lazy(() =>
   import('@/features/nutrition/NutritionPage').then((m) => ({ default: m.NutritionPage })),
 );

@@ -23,7 +23,7 @@ Vite + React 18 + TypeScript strict + Tailwind ; React Router ; Zustand ; Dexie 
 À chaque jalon : lint + typecheck + tests, corriger, commit. Ne pas passer au suivant si les tests échouent. Relire ce fichier à chaque jalon.
 
 ## Jalons
-1 Socle ✅ · 2 Onboarding ✅ · 3 Domaine ✅ (progression, adaptation, 1RM, volume) · 4 Exercices + programmes ✅ · 5 Accueil + séance mixte ✅ · 6 Progression/export ✅ · 7 Nutrition ✅ · 8 Réglages/RGPD/a11y/Lighthouse · 9 E2E Playwright · 10 (optionnel) Supabase
+1 Socle ✅ · 2 Onboarding ✅ · 3 Domaine ✅ (progression, adaptation, 1RM, volume) · 4 Exercices + programmes ✅ · 5 Accueil + séance mixte ✅ · 6 Progression/export ✅ · 7 Nutrition ✅ · 8 Réglages/RGPD/a11y/Lighthouse ✅ · 9 E2E Playwright · 10 (optionnel) Supabase
 
 ## Domaine (jalon 3) — à relire avant les jalons 4 et 5
 - `src/data/config-adaptation.json` : toutes les valeurs d'adaptation (échauffement, repos, volume, deload, paliers, seuils de ressenti…), validées par zod au chargement (`domain/config.ts`). On les change sans toucher au code.
@@ -53,3 +53,9 @@ Look « sport éditorial » demandé par l'utilisateur, qui remplace la palette 
 - `features/nutrition/NutritionPage.tsx` : vue quotidienne 4 repas, barres progression macros vs objectifs, ajout aliments perso.
 - i18n complet dans `fr.ts` (nutrition.titre, vide, repas, objectifs, macros, aliment, statuts).
 - Route `/nutrition` + onglet TabBar avec `IconeNutrition`.
+
+## Réglages (jalon 8) — à relire avant le jalon 9
+- `features/reglages/ReglagesPage.tsx` : thème (auto/clair/sombre), profil affiché, accessibilité (réduit motion, contraste), export/import JSON (RGPD), suppression totale, mentions légales.
+- `data/nutrition.ts` : méthode `clear()` pour RGPD.
+- i18n : `pages.reglages` + réutilisation existant.
+- Route `/reglages` (existant).

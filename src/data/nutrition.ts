@@ -16,6 +16,9 @@ export interface NutritionRepository {
   // Objectifs nutrition
   getObjectifs(): Promise<ObjectifsNutrition | undefined>;
   saveObjectifs(objectifs: ObjectifsNutrition): Promise<void>;
+
+  // RGPD
+  clear(): Promise<void>;
 }
 
 export function createLocalNutritionRepository(base: FormaDB = db): NutritionRepository {
@@ -49,6 +52,12 @@ export function createLocalNutritionRepository(base: FormaDB = db): NutritionRep
     },
     async saveObjectifs(objectifs) {
       await base.nutritionObjectifs.put({ id: 'objectifs', data: objectifs });
+    },
+
+    async clear() {
+      await base.aliments.clear();
+      await base.repas.clear();
+      await base.nutritionObjectifs.clear();
     },
   };
 }
