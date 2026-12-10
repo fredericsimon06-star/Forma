@@ -1,12 +1,13 @@
 import { NavLink } from 'react-router-dom';
 import { fr } from '@/i18n/fr';
-import { IconeAujourdhui, IconeProgression, IconeProgrammes, IconeReglages, IconeSeance } from './Icones';
+import { IconeAujourdhui, IconeNutrition, IconeProgression, IconeProgrammes, IconeReglages, IconeSeance } from './Icones';
 
 const onglets = [
   { to: '/', label: fr.onglets.aujourdhui, Icone: IconeAujourdhui },
   { to: '/seance', label: fr.onglets.seance, Icone: IconeSeance },
   { to: '/programmes', label: fr.onglets.programmes, Icone: IconeProgrammes },
   { to: '/progression', label: fr.onglets.progression, Icone: IconeProgression },
+  { to: '/nutrition', label: fr.onglets.nutrition, Icone: IconeNutrition },
   { to: '/reglages', label: fr.onglets.reglages, Icone: IconeReglages },
 ];
 

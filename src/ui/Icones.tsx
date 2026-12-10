@@ -43,6 +43,12 @@ export const IconeProgression = (p: SVGProps<SVGSVGElement>) => (
     <path d="M4 4v16h16M8 15l3-4 3 2 5-7" />
   </Icone>
 );
+export const IconeNutrition = (p: SVGProps<SVGSVGElement>) => (
+  <Icone {...p}>
+    <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Z" />
+    <path d="M12 6v6l4 2" />
+  </Icone>
+);
 export const IconeReglages = (p: SVGProps<SVGSVGElement>) => (
   <Icone {...p}>
     <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />

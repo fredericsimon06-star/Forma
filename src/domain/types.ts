@@ -92,3 +92,48 @@ export interface Programme {
   seances: SeanceProgramme[];
   personnalise?: boolean;
 }
+
+export type RepasType = 'petit_dejeuner' | 'dejeuner' | 'diner' | 'collation';
+
+export interface Aliment {
+  id: string;
+  nom: string;
+  caloriesPour100g: number;
+  proteinesPour100g: number;
+  glucidesPour100g: number;
+  lipidesPour100g: number;
+  /** true si créé par l'utilisateur */
+  personnalise?: boolean;
+}
+
+export interface RepasItem {
+  alimentId: string;
+  quantiteG: number;
+}
+
+export interface Repas {
+  id: string;
+  date: string;
+  type: RepasType;
+  items: RepasItem[];
+  note?: string;
+}
+
+export interface ObjectifsNutrition {
+  calories: number;
+  proteinesG: number;
+  glucidesG: number;
+  lipidesG: number;
+}
+
+export interface NutritionQuotidienne {
+  date: string;
+  repas: Repas[];
+  totaux: {
+    calories: number;
+    proteinesG: number;
+    glucidesG: number;
+    lipidesG: number;
+  };
+  objectifs: ObjectifsNutrition;
+}

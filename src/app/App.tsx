@@ -36,6 +36,9 @@ const ExerciceForm = lazy(() =>
 );
 const Progression = lazy(() => import('@/features/progress/Progression').then((m) => ({ default: m.Progression })));
 const Reglages = lazy(() => import('@/features/pages').then((m) => ({ default: m.Reglages })));
+const Nutrition = lazy(() =>
+  import('@/features/nutrition/NutritionPage').then((m) => ({ default: m.NutritionPage })),
+);
 
 /** Sans profil et sans choix de passer l'onboarding, on envoie vers l'accueil de configuration. */
 function GardeProfil({ children }: { children: ReactNode }) {
@@ -90,6 +93,7 @@ export function App() {
               <Route path=":id/modifier" element={<ProgrammeEditor />} />
             </Route>
             <Route path="/progression" element={<Progression />} />
+            <Route path="/nutrition" element={<Nutrition />} />
             <Route path="/reglages" element={<Reglages />} />
           </Route>
         </Routes>
