@@ -5,3 +5,6 @@ dev-dist
 *.local
 playwright-report
 test-results
+*.keystore
+*.jks
+keystore.properties
