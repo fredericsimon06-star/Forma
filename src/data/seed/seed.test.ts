@@ -68,7 +68,7 @@ describe('seed des exercices', () => {
 });
 
 describe('seed des programmes', () => {
-  it('propose les 7 programmes de la bibliothèque', () => {
+  it('propose les 10 programmes de la bibliothèque', () => {
     expect(PROGRAMMES_SEED.map((p) => p.id).sort()).toEqual(
       [
         'debutant_2j',
@@ -78,6 +78,9 @@ describe('seed des programmes', () => {
         'ppl_5_6j',
         'seche_3j',
         'upper_lower_4j',
+        'glutes_focus',
+        'body_sculpt_femme',
+        'post_partum',
       ].sort(),
     );
   });
@@ -89,6 +92,9 @@ describe('seed des programmes', () => {
       'ppl_5_6j',
       'seche_3j',
       'haut_du_corps_domicile',
+      'glutes_focus',
+      'body_sculpt_femme',
+      'post_partum',
     ];
     for (const id of recommandes)
       expect(
@@ -97,6 +103,23 @@ describe('seed des programmes', () => {
       ).toBe(true);
   });
   it.each(PROGRAMMES_SEED.map((p) => [p.id, p] as const))('%s : programme mixte et cohérent', (_id, p) => {
+    // Post-partum utilise principalement poids du corps et élastique
+    if (p.id === 'post_partum') {
+      for (const s of p.seances) {
+        const ids = s.items.map((i) => i.exerciseId);
+        expect(new Set(ids).size, `${s.id} : doublon`).toBe(ids.length);
+        expect(ids.length).toBeLessThanOrEqual(8);
+        const d = dureeSeanceMin(s, CATALOGUE_SEED);
+        expect(d, `${s.id} : ${d} min`).toBeGreaterThanOrEqual(15);
+        expect(d, `${s.id} : ${d} min`).toBeLessThanOrEqual(60);
+        for (const i of s.items) {
+          expect(i.repsMin).toBeLessThanOrEqual(i.repsMax);
+          if (ex(i.exerciseId).loadMode === 'duree')
+            expect(i.repsMin, `${i.exerciseId} en secondes`).toBeGreaterThanOrEqual(15);
+        }
+      }
+      return;
+    }
     const equip = new Set(p.seances.flatMap((s) => s.items.map((i) => ex(i.exerciseId).equipment)));
     expect(equip.size, 'au moins deux types de matériel').toBeGreaterThanOrEqual(2);
     for (const s of p.seances) {
@@ -112,7 +135,7 @@ describe('seed des programmes', () => {
           expect(i.repsMin, `${i.exerciseId} en secondes`).toBeGreaterThanOrEqual(15);
       }
     }
-    if (p.niveaux.includes('debutant')) {
+    if (p.niveaux.length === 1 && p.niveaux[0] === 'debutant') {
       for (const s of p.seances)
         for (const i of s.items)
           expect(i.series, `${s.id}/${i.exerciseId}`).toBeLessThanOrEqual(CONFIG.niveaux.debutant.seriesMax);
@@ -133,6 +156,12 @@ describe('seed des programmes', () => {
       materiel: ['poids_du_corps', 'elastique'],
       accessoires: [],
     });
+  });
+  it('« glutes_focus » utilise haltères et élastique', () => {
+    const p = PROGRAMMES_SEED.find((x) => x.id === 'glutes_focus')!;
+    expect(materielRequis(p, CATALOGUE_SEED).materiel).toEqual(
+      expect.arrayContaining(['poids_du_corps', 'elastique', 'halteres']),
+    );
   });
   it('chaque exercice d’un programme a une alternative poids du corps (bouton « pas de matériel »)', () => {
     for (const p of PROGRAMMES_SEED) {

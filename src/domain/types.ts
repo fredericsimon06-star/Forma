@@ -66,6 +66,10 @@ export interface Profile {
   dureeMin: DureeMin;
   /** true si au moins une réponse « oui » au questionnaire santé (le détail des réponses n'est pas conservé). */
   parqAlerte: boolean;
+  /** Sexe de l'utilisateur pour programmes spécifiques */
+  sexe?: 'femme' | 'homme';
+  /** Phase post-partum si applicable */
+  postPartumPhase?: 'pre' | 'post' | undefined;
 }
 export interface WorkoutSession {
   id: string;

@@ -39,9 +39,9 @@ beforeEach(async () => {
 });
 
 describe('liste des programmes', () => {
-  it('affiche les 7 programmes de la bibliothèque', async () => {
+  it("affiche les 10 programmes de la bibliothèque", async () => {
     await monter('/programmes');
-    expect(await screen.findByText('7 résultats')).toBeInTheDocument();
+    expect(await screen.findByText('10 résultats')).toBeInTheDocument();
     for (const nom of [
       'Full Body 3 jours',
       'Débutant 2 jours',
@@ -50,6 +50,9 @@ describe('liste des programmes', () => {
       'Sèche 3 jours',
       'Haut du corps à domicile',
       'Fessiers & abdos',
+      'Glutes Focus',
+      'Body Sculpt',
+      'Post-Partum',
     ]) {
       expect(screen.getByRole('heading', { name: nom })).toBeInTheDocument();
     }
@@ -57,21 +60,21 @@ describe('liste des programmes', () => {
 
   it('filtre par objectif, niveau, jours et durée', async () => {
     const u = await monter('/programmes');
-    await screen.findByText('7 résultats');
+    await screen.findByText('10 résultats');
     await u.selectOptions(screen.getByLabelText('Objectif'), 'seche');
-    expect(screen.getByText('2 résultats')).toBeInTheDocument();
+    expect(screen.getByText('3 résultats')).toBeInTheDocument();
     await u.selectOptions(screen.getByLabelText('Niveau'), 'confirme');
     expect(screen.getByText('Aucun programme ne correspond à ces filtres.')).toBeInTheDocument();
     await u.click(screen.getByRole('button', { name: 'Réinitialiser les filtres' }));
-    expect(screen.getByText('7 résultats')).toBeInTheDocument();
+    expect(screen.getByText('10 résultats')).toBeInTheDocument();
     await u.selectOptions(screen.getByLabelText('Jours par semaine'), '4');
     expect(screen.getByRole('heading', { name: 'Upper/Lower 4 jours' })).toBeInTheDocument();
-    expect(screen.getByText('1 résultat')).toBeInTheDocument();
+    expect(screen.getByText('2 résultats')).toBeInTheDocument();
   });
 
-  it('« Seulement avec mon matériel » n’apparaît qu’avec un profil et filtre selon le matériel', async () => {
+  it('« Seulement avec mon matériel » n\'apparaît qu\'avec un profil et filtre selon le matériel', async () => {
     const u = await monter('/programmes', { materiel: ['poids_du_corps', 'elastique'] });
-    await screen.findByText('7 résultats');
+    await screen.findByText('10 résultats');
     await u.click(screen.getByRole('checkbox', { name: 'Seulement avec mon matériel' }));
     expect(screen.getByText('1 résultat')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Haut du corps à domicile' })).toBeInTheDocument();
@@ -79,7 +82,7 @@ describe('liste des programmes', () => {
 
   it('sans profil, pas de filtre « mon matériel »', async () => {
     await monter('/programmes');
-    await screen.findByText('7 résultats');
+    await screen.findByText('10 résultats');
     expect(screen.queryByRole('checkbox', { name: 'Seulement avec mon matériel' })).not.toBeInTheDocument();
   });
 });
@@ -213,17 +216,17 @@ describe('créateur de programme', () => {
     await u.click(screen.getByRole('button', { name: 'Enregistrer le programme' }));
     await u.click(await screen.findByRole('button', { name: 'Supprimer' }));
     await u.click(screen.getByRole('button', { name: 'Confirmer la suppression' }));
-    expect(await screen.findByText('7 résultats')).toBeInTheDocument();
+    expect(await screen.findByText('10 résultats')).toBeInTheDocument();
     expect(await db.programs.count()).toBe(0);
   });
 });
 
-describe('bibliothèque d’exercices', () => {
-  it('liste les 78 exercices et recherche par nom, muscle ou matériel', async () => {
+describe('bibliothèque d\'exercices', () => {
+  it('liste les 81 exercices et recherche par nom, muscle ou matériel', async () => {
     const u = await monter('/programmes/exercices');
-    expect(await screen.findByText('78 résultats')).toBeInTheDocument();
+    expect(await screen.findByText('81 résultats')).toBeInTheDocument();
     await u.type(screen.getByLabelText('Rechercher'), 'pectoraux');
-    expect(screen.queryByText('78 résultats')).not.toBeInTheDocument();
+    expect(screen.queryByText('81 résultats')).not.toBeInTheDocument();
     expect(screen.getByText('Pompes')).toBeInTheDocument();
     await u.clear(screen.getByLabelText('Rechercher'));
     await u.type(screen.getByLabelText('Rechercher'), 'haltères curl');
@@ -235,11 +238,11 @@ describe('bibliothèque d’exercices', () => {
 
   it('filtre par matériel, muscle et mouvement', async () => {
     const u = await monter('/programmes/exercices');
-    await screen.findByText('78 résultats');
+    await screen.findByText('81 résultats');
     await u.selectOptions(screen.getByLabelText('Matériel'), 'elastique');
     await u.selectOptions(screen.getByLabelText('Muscle'), 'dos');
     await u.selectOptions(screen.getByLabelText('Mouvement'), 'tirage_horizontal');
-    expect(screen.getByText('Rowing à l’élastique')).toBeInTheDocument();
+    expect(screen.getByText(/Rowing à l’élastique/)).toBeInTheDocument();
     expect(screen.queryByText('Rowing barre penché')).not.toBeInTheDocument();
   });
 
@@ -300,7 +303,7 @@ describe('bibliothèque d’exercices', () => {
 
     await u.click(screen.getByRole('button', { name: 'Supprimer cet exercice' }));
     await u.click(screen.getByRole('button', { name: 'Confirmer la suppression' }));
-    expect(await screen.findByText('78 résultats')).toBeInTheDocument();
+    expect(await screen.findByText('81 résultats')).toBeInTheDocument();
     expect(await db.exercises.count()).toBe(0);
   });
 

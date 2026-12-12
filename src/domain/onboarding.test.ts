@@ -63,6 +63,9 @@ describe('programmeRecommande', () => {
     [{ ...base, seancesParSemaine: 4 }, 'upper_lower_4j'],
     [{ ...base, seancesParSemaine: 6 }, 'ppl_5_6j'],
     [{ ...base, level: 'debutant', seancesParSemaine: 5 }, 'upper_lower_4j'],
+    // Nouveaux programmes femmes (domicile)
+    [{ ...base, objectif: 'prise_de_muscle', materiel: ['poids_du_corps', 'elastique'], level: 'debutant', seancesParSemaine: 3 }, 'glutes_focus'],
+    [{ ...base, objectif: 'prise_de_muscle', materiel: ['poids_du_corps', 'elastique'], level: 'intermediaire', seancesParSemaine: 3 }, 'body_sculpt_femme'],
   ] as const)('%j -> %s', (entree, attendu) => {
     expect(programmeRecommande({ ...entree, materiel: [...entree.materiel] })).toBe(attendu);
   });

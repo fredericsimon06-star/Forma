@@ -57,18 +57,19 @@ describe('filtrerProgrammes', () => {
     expect(filtrerProgrammes(tous, {}, CATALOGUE_SEED)).toHaveLength(tous.length));
   it('par objectif', () => {
     expect(ids(filtrerProgrammes(tous, { objectif: 'seche' }, CATALOGUE_SEED)).sort()).toEqual([
+      'body_sculpt_femme',
       'debutant_2j',
       'seche_3j',
     ]);
   });
   it('par niveau', () => {
     const r = ids(filtrerProgrammes(tous, { niveau: 'confirme' }, CATALOGUE_SEED));
-    expect(r.sort()).toEqual(['ppl_5_6j', 'upper_lower_4j']);
+    expect(r.sort()).toEqual(['glutes_focus', 'ppl_5_6j', 'upper_lower_4j']);
   });
   it.each([
-    [2, ['debutant_2j', 'fessiers_abdos']],
-    [3, ['fessiers_abdos', 'full_body_3j', 'haut_du_corps_domicile', 'seche_3j']],
-    [4, ['upper_lower_4j']],
+    [2, ['debutant_2j', 'fessiers_abdos', 'post_partum']],
+    [3, ['fessiers_abdos', 'full_body_3j', 'haut_du_corps_domicile', 'seche_3j', 'body_sculpt_femme', 'glutes_focus', 'post_partum']],
+    [4, ['upper_lower_4j', 'glutes_focus']],
     [6, ['ppl_5_6j']],
     [7, []],
   ])('pour %s jours', (jours, attendu) => {
@@ -78,7 +79,7 @@ describe('filtrerProgrammes', () => {
     const r = ids(
       filtrerProgrammes(tous, { materiel: { materiel: ['poids_du_corps', 'elastique'] } }, CATALOGUE_SEED),
     );
-    expect(r).toEqual(['haut_du_corps_domicile']);
+    expect(r.sort()).toEqual(['haut_du_corps_domicile']);
   });
   it('par durée maximale de séance', () => {
     const court = filtrerProgrammes(tous, { dureeMaxMin: 35 }, CATALOGUE_SEED);
@@ -95,7 +96,7 @@ describe('filtrerProgrammes', () => {
           CATALOGUE_SEED,
         ),
       ).sort(),
-    ).toEqual(['fessiers_abdos', 'full_body_3j', 'haut_du_corps_domicile']);
+    ).toEqual(['body_sculpt_femme', 'fessiers_abdos', 'full_body_3j', 'glutes_focus', 'haut_du_corps_domicile'].sort());
   });
 });
 

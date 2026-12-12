@@ -1544,5 +1544,67 @@
     },
     "mouvement": "conditioning",
     "impact": "faible"
+  },
+  {
+    "id": "abduction_elastique",
+    "nom": "Abduction hanche élastique",
+    "muscles": ["fessiers", "quadriceps"],
+    "equipment": "elastique",
+    "loadMode": "reps_seules",
+    "unilateral": true,
+    "consignes": [
+      "Place l'élastique au-dessus des genoux, debout.",
+      "Ouvre la jambe sur le côté contre la résistance, pied fléchi.",
+      "Contrôle le retour, garde le buste stable."
+    ],
+    "erreurs": ["Bascule du bassin.", "Mouvement trop rapide."],
+    "variantes": {
+      "plusFacile": ["clamshell_elastique"],
+      "plusDifficile": ["monster_walk_elastique"]
+    },
+    "mouvement": "extension_hanche",
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/abduction_elastique.gif"
+  },
+  {
+    "id": "clamshell_elastique",
+    "nom": "Clamshell élastique",
+    "muscles": ["fessiers"],
+    "equipment": "elastique",
+    "loadMode": "reps_seules",
+    "unilateral": true,
+    "consignes": [
+      "Allongé sur le côté, genoux fléchis à 90°, élastique au-dessus des genoux.",
+      "Ouvre le genou du haut en gardant les pieds joints.",
+      "Descends lentement, contrôle l'élastique."
+    ],
+    "erreurs": ["Bassin qui roule vers l'arrière.", "Pieds qui se séparent."],
+    "variantes": {
+      "plusDifficile": ["abduction_elastique"]
+    },
+    "mouvement": "extension_hanche",
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/clamshell_elastique.gif"
+  },
+  {
+    "id": "monster_walk_elastique",
+    "nom": "Monster walk élastique",
+    "muscles": ["fessiers", "quadriceps"],
+    "equipment": "elastique",
+    "loadMode": "reps_seules",
+    "unilateral": false,
+    "consignes": [
+      "Élastique au-dessus des genoux ou aux chevilles, demi-squat.",
+      "Fais de grands pas latéraux, garde la tension constante.",
+      "Buste droit, genoux dans l'axe des pieds."
+    ],
+    "erreurs": ["Genoux qui rentrent.", "Pas trop petits.", "Redressement du buste."],
+    "variantes": {
+      "plusFacile": ["abduction_elastique"],
+      "plusDifficile": ["fentes_marchees_halteres"]
+    },
+    "mouvement": "extension_hanche",
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/monster_walk_elastique.gif"
   }
 ]

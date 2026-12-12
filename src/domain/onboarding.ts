@@ -29,10 +29,16 @@ export type ProgrammeId =
   | 'upper_lower_4j'
   | 'ppl_5_6j'
   | 'seche_3j'
-  | 'haut_du_corps_domicile';
+  | 'haut_du_corps_domicile'
+  | 'glutes_focus'
+  | 'body_sculpt_femme'
+  | 'post_partum';
 
 /** Réponses en cours de saisie. Vit uniquement en mémoire tant que le profil n'est pas validé. */
 export interface Brouillon {
+  // Nouveau champ pour le sexe et la situation post-partum
+  sexe?: 'femme' | 'homme';
+  postPartumPhase?: 'pre' | 'post' | undefined;
   objectif?: Objectif;
   level?: Level;
   materiel: Equipment[];
@@ -69,9 +75,21 @@ export function programmeRecommande(
   b: Pick<Brouillon, 'objectif' | 'level' | 'materiel' | 'seancesParSemaine'>,
 ): ProgrammeId {
   const n = b.seancesParSemaine;
-  if (b.objectif === 'seche' && n <= 4) return 'seche_3j';
+  // Salle = matériel de salle (barre, machine, haltères). Élastique = domicile
   const salle = b.materiel.some((m) => m === 'barre' || m === 'machine' || m === 'halteres');
-  if (!salle) return 'haut_du_corps_domicile';
+
+  if (b.objectif === 'seche' && n <= 4) return 'seche_3j';
+
+  // Nouveaux programmes femmes - priorité pour les femmes (domicile)
+  if (!salle) {
+    if (b.objectif === 'prise_de_muscle') {
+      if (b.level === 'debutant') return 'glutes_focus';
+      if (b.level === 'intermediaire') return 'body_sculpt_femme';
+      if (b.level === 'confirme') return 'post_partum';
+    }
+    return 'haut_du_corps_domicile';
+  }
+
   if (n <= 2) return b.level === 'debutant' ? 'debutant_2j' : 'full_body_3j';
   if (n === 3) return 'full_body_3j';
   if (n === 4) return 'upper_lower_4j';

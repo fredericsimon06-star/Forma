@@ -1159,5 +1159,478 @@
         ]
       }
     ]
+  },
+  {
+    "id": "glutes_focus",
+    "nom": "Glutes Focus",
+    "description": "Quatre séances ciblées fessiers et ischio-jambiers pour développer force et volume. Idéal avec haltères et élastiques, progression sur 4 semaines.",
+    "objectifs": ["prise_de_muscle", "remise_en_forme"],
+    "niveaux": ["debutant", "intermediaire", "confirme"],
+    "joursMin": 3,
+    "joursMax": 4,
+    "seances": [
+      {
+        "id": "A",
+        "nom": "Fessiers lourds",
+        "items": [
+          {
+            "exerciseId": "hip_thrust_barre",
+            "series": 4,
+            "repsMin": 8,
+            "repsMax": 12,
+            "reposS": 120
+          },
+          {
+            "exerciseId": "rdl_halteres",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "fentes_marchees_halteres",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "pont_fessier_unipodal",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "abduction_elastique",
+            "series": 3,
+            "repsMin": 15,
+            "repsMax": 20,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "nom": "Fessiers & gainage",
+        "items": [
+          {
+            "exerciseId": "goblet_squat",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "squat_bulgare_poids_du_corps",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "pont_fessier_halteres",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "curl_ischios_glisse",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "planche",
+            "series": 3,
+            "repsMin": 30,
+            "repsMax": 45,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "nom": "Volume fessiers",
+        "items": [
+          {
+            "exerciseId": "pont_fessier",
+            "series": 4,
+            "repsMin": 15,
+            "repsMax": 20,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "fentes_arriere",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "montee_banc",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "abduction_elastique",
+            "series": 3,
+            "repsMin": 20,
+            "repsMax": 25,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "clamshell_elastique",
+            "series": 2,
+            "repsMin": 15,
+            "repsMax": 20,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "nom": "Accessoire ciblé",
+        "items": [
+          {
+            "exerciseId": "bird_dog",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "dead_bug",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "abduction_elastique",
+            "series": 3,
+            "repsMin": 20,
+            "repsMax": 25,
+            "reposS": 30
+          },
+          {
+            "exerciseId": "monster_walk_elastique",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "planche_laterale",
+            "series": 2,
+            "repsMin": 20,
+            "repsMax": 30,
+            "reposS": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "body_sculpt_femme",
+    "nom": "Body Sculpt",
+    "description": "Programme complet esthétique : haut du corps tonique, taille fine, fessiers galbés. 3 séances par semaine, alternance haut/bas, matériel minimal (haltères + élastique).",
+    "objectifs": ["prise_de_muscle", "seche", "remise_en_forme"],
+    "niveaux": ["debutant", "intermediaire"],
+    "joursMin": 3,
+    "joursMax": 3,
+    "seances": [
+      {
+        "id": "A",
+        "nom": "Bas & fessiers",
+        "items": [
+          {
+            "exerciseId": "goblet_squat",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "rdl_halteres",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "hip_thrust_barre",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "fentes_marchees_halteres",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "mollets_poids_du_corps",
+            "series": 3,
+            "repsMin": 15,
+            "repsMax": 20,
+            "reposS": 30
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "nom": "Haut tonique",
+        "items": [
+          {
+            "exerciseId": "developpe_sol_halteres",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "rowing_halteres_unilateral",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "developpe_epaules_halteres",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "elevations_laterales_halteres",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "curl_marteau",
+            "series": 2,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45,
+            "bloc": "superset"
+          },
+          {
+            "exerciseId": "extension_triceps_halteres",
+            "series": 2,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 45,
+            "bloc": "superset"
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "nom": "Gainage & finition",
+        "items": [
+          {
+            "exerciseId": "squat_poids_du_corps",
+            "series": 2,
+            "repsMin": 15,
+            "repsMax": 20,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "pont_fessier",
+            "series": 2,
+            "repsMin": 15,
+            "repsMax": 20,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "pallof_press_elastique",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "planche",
+            "series": 3,
+            "repsMin": 30,
+            "repsMax": 45,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "dead_bug",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "bird_dog",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "post_partum",
+    "nom": "Post-Partum",
+    "description": "Retour progressif à l'entraînement après l'accouchement : 3 phases sur 12 semaines, focus plancher pelvien, gainage profond, fessiers. Validé kiné. Commencer seulement après feu vert médical (6-8 semaines).",
+    "objectifs": ["remise_en_forme"],
+    "niveaux": ["debutant"],
+    "joursMin": 2,
+    "joursMax": 3,
+    "seances": [
+      {
+        "id": "P1",
+        "nom": "Phase 1 - Réactivation (semaines 1-4)",
+        "items": [
+          {
+            "exerciseId": "dead_bug",
+            "series": 2,
+            "repsMin": 8,
+            "repsMax": 10,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "bird_dog",
+            "series": 2,
+            "repsMin": 8,
+            "repsMax": 10,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "pont_fessier",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "planche",
+            "series": 2,
+            "repsMin": 15,
+            "repsMax": 20,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "releve_jambes",
+            "series": 2,
+            "repsMin": 8,
+            "repsMax": 10,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "P2",
+        "nom": "Phase 2 - Renforcement (semaines 5-8)",
+        "items": [
+          {
+            "exerciseId": "squat_chaise",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "pont_fessier_halteres",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "rowing_elastique",
+            "series": 2,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "developpe_epaules_elastique",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "pallof_press_elastique",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "dead_bug",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 45
+          }
+        ]
+      },
+      {
+        "id": "P3",
+        "nom": "Phase 3 - Progression (semaines 9-12)",
+        "items": [
+          {
+            "exerciseId": "goblet_squat",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "rdl_halteres",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 90
+          },
+          {
+            "exerciseId": "hip_thrust_barre",
+            "series": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "reposS": 75
+          },
+          {
+            "exerciseId": "fentes_arriere",
+            "series": 2,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 60
+          },
+          {
+            "exerciseId": "pallof_press_elastique",
+            "series": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "reposS": 45
+          },
+          {
+            "exerciseId": "planche_laterale",
+            "series": 2,
+            "repsMin": 20,
+            "repsMax": 30,
+            "reposS": 45
+          }
+        ]
+      }
+    ]
   }
 ]

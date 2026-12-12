@@ -1,5 +1,37 @@
 /** Toutes les chaînes de l'interface. Aucun texte en dur dans les composants. */
 export const fr = {
+  // Tracker et coach
+  tracker: {
+    title: 'Progression',
+    suggestions: 'Suggestions de progression',
+    volume: 'Volume',
+    lastWeek: 'Semaine précédente',
+    trend: 'Tendance',
+    up: 'En hausse',
+    down: 'En baisse',
+    stable: 'Stable',
+    stagnation: 'Stagnation détectée',
+    nextWeight: 'Prochain poids',
+    nextReps: 'Prochaines répétitions',
+    reason: 'Raison',
+    confidence: 'Confiance',
+  },
+  coach: {
+    recovery: 'Récupération',
+    adaptation: 'Adaptation',
+    nutrition: 'Nutrition',
+    motivation: 'Motivation',
+    fatigue: 'Fatigue',
+    recoveryNeeded: 'Récupération nécessaire',
+    high: 'Élevée',
+    medium: 'Modérée',
+    low: 'Faible',
+    advice: 'Conseil',
+    protein: 'Protéines',
+    streak: 'Série',
+    days: 'jours',
+  },
+  // ... reste inchangé
   app: {
     nom: 'FORMA',
     slogan: 'Ouvre l’app, lance ta séance, note tes charges en 5 secondes, vois ta progression.',
@@ -178,6 +210,9 @@ export const fr = {
     ppl_5_6j: 'PPL 5-6 jours',
     seche_3j: 'Sèche 3 jours',
     haut_du_corps_domicile: 'Haut du corps à domicile',
+    glutes_focus: 'Focus Fessiers',
+    body_sculpt_femme: 'Body Sculpt Femme',
+    post_partum: 'Post-Partum',
   },
   onboarding: {
     passer: 'Passer',

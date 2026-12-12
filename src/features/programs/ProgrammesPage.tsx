@@ -62,6 +62,12 @@ export function ProgrammesPage() {
   const t = fr.programmes;
 
   const filtres: FiltresProgrammes = {
+  // Inclure les programmes femmes spécifiques quand le profil est féminin
+  ...(monMateriel && profil && profil.sexe === 'femme' && {
+    objectif: 'prise_de_muscle',
+    niveau: profil.level,
+  }),
+
     ...(objectif ? { objectif } : {}),
     ...(niveau ? { niveau } : {}),
     ...(jours !== '' ? { jours } : {}),
