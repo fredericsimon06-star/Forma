@@ -18,7 +18,8 @@
       "plusDifficile": ["goblet_squat", "squat_bulgare_poids_du_corps"]
     },
     "mouvement": "squat",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/squat_poids_du_corps.gif"
   },
   {
     "id": "squat_chaise",
@@ -78,7 +79,8 @@
       "confortArticulaire": ["presse_cuisses"]
     },
     "mouvement": "squat",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/goblet_squat.gif"
   },
   {
     "id": "squat_barre",
@@ -138,7 +140,8 @@
       "confortArticulaire": ["squat_chaise"]
     },
     "mouvement": "fente",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/fentes_arriere.gif"
   },
   {
     "id": "fentes_marchees_halteres",
@@ -158,7 +161,8 @@
       "confortArticulaire": ["fentes_arriere"]
     },
     "mouvement": "fente",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/fentes_marchees_halteres.gif"
   },
   {
     "id": "fentes_sautees",
@@ -263,7 +267,8 @@
       "confortArticulaire": ["pont_fessier_halteres"]
     },
     "mouvement": "charniere",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/rdl_halteres.gif"
   },
   {
     "id": "souleve_de_terre",
@@ -325,7 +330,8 @@
       "plusDifficile": ["pont_fessier_unipodal", "pont_fessier_halteres"]
     },
     "mouvement": "extension_hanche",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/pont_fessier.gif"
   },
   {
     "id": "pont_fessier_halteres",
@@ -444,7 +450,8 @@
       "confortArticulaire": ["pompes_genoux"]
     },
     "mouvement": "poussee_horizontale",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/pompes.gif"
   },
   {
     "id": "pompes_genoux",
@@ -524,7 +531,8 @@
       "confortArticulaire": ["developpe_machine_pectoraux"]
     },
     "mouvement": "poussee_horizontale",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/developpe_sol_halteres.gif"
   },
   {
     "id": "developpe_couche_barre",
@@ -605,7 +613,8 @@
       "confortArticulaire": ["developpe_epaules_machine"]
     },
     "mouvement": "poussee_verticale",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/developpe_epaules_halteres.gif"
   },
   {
     "id": "developpe_militaire_barre",
@@ -705,7 +714,8 @@
       "confortArticulaire": ["tirage_horizontal_machine"]
     },
     "mouvement": "tirage_horizontal",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/rowing_halteres_unilateral.gif"
   },
   {
     "id": "rowing_barre",
@@ -821,7 +831,8 @@
     },
     "mouvement": "tirage_vertical",
     "impact": "faible",
-    "accessoires": ["barre_traction"]
+    "accessoires": ["barre_traction"],
+    "gifUrl": "https://cdn.gymvisual.com/gif/traction.gif"
   },
   {
     "id": "traction_assistee_elastique",
@@ -938,7 +949,8 @@
       "confortArticulaire": ["curl_marteau"]
     },
     "mouvement": "flexion_coude",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/curl_halteres.gif"
   },
   {
     "id": "curl_marteau",
@@ -1014,7 +1026,8 @@
       "confortArticulaire": ["extension_triceps_elastique"]
     },
     "mouvement": "extension_coude",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/extension_triceps_halteres.gif"
   },
   {
     "id": "dips_banc",
@@ -1091,7 +1104,8 @@
       "confortArticulaire": ["elevations_laterales_elastique"]
     },
     "mouvement": "elevation_laterale",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/elevations_laterales_halteres.gif"
   },
   {
     "id": "elevations_laterales_elastique",
@@ -1149,7 +1163,8 @@
       "plusDifficile": ["planche_laterale"]
     },
     "mouvement": "gainage",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/planche.gif"
   },
   {
     "id": "planche_laterale",
@@ -1168,7 +1183,8 @@
       "plusFacile": ["planche"]
     },
     "mouvement": "gainage",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/planche_laterale.gif"
   },
   {
     "id": "dead_bug",
@@ -1187,7 +1203,8 @@
       "plusDifficile": ["planche"]
     },
     "mouvement": "gainage",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/dead_bug.gif"
   },
   {
     "id": "pallof_press_elastique",
@@ -1258,7 +1275,8 @@
       "confortArticulaire": ["dead_bug"]
     },
     "mouvement": "flexion_tronc",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/crunch.gif"
   },
   {
     "id": "releve_jambes",
@@ -1316,7 +1334,8 @@
       "plusDifficile": ["russian_twist_halteres"]
     },
     "mouvement": "rotation",
-    "impact": "faible"
+    "impact": "faible",
+    "gifUrl": "https://cdn.gymvisual.com/gif/russian_twist.gif"
   },
   {
     "id": "russian_twist_halteres",
@@ -1428,7 +1447,8 @@
       "sansImpact": ["burpees_sans_saut"]
     },
     "mouvement": "conditioning",
-    "impact": "eleve"
+    "impact": "eleve",
+    "gifUrl": "https://cdn.gymvisual.com/gif/burpees.gif"
   },
   {
     "id": "burpees_sans_saut",

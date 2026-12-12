@@ -22,6 +22,7 @@ export interface Exercise {
   loadMode: LoadMode;
   unilateral: boolean;
   videoUrl?: string;
+  gifUrl?: string;
   consignes: string[];
   erreurs: string[];
   variantes: {

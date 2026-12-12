@@ -75,3 +75,33 @@ describe('construireExercicePerso', () => {
     expect(() => construireExercicePerso({ ...valide(), ...patch })).toThrow();
   });
 });
+
+describe('gifUrl validation', () => {
+  it('accepte gifUrl http(s) valide', () => {
+    const exo = {
+      ...valide(),
+      id: 'test',
+      gifUrl: 'https://cdn.example.com/squat.gif',
+    };
+    const e = construireExercicePerso(exo);
+    expect(exerciceSchema.safeParse(e).success).toBe(true);
+  });
+
+  it('rejette gifUrl invalide (ftp, javascript, relatif)', () => {
+    const bad = ['ftp://x.gif', 'javascript:alert(1)', '/local.gif', 'not-a-url'];
+    for (const url of bad) {
+      const exo = {
+        ...valide(),
+        id: 't',
+        gifUrl: url,
+      };
+      const result = exerciceSchema.safeParse(exo);
+      expect(result.success).toBe(false);
+    }
+  });
+
+  it('accepte exercice sans gifUrl', () => {
+    const e = construireExercicePerso(valide());
+    expect(exerciceSchema.safeParse(e).success).toBe(true);
+  });
+});

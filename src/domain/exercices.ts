@@ -60,6 +60,17 @@ export function urlVideoValide(url: string): boolean {
 const ids = z.array(z.string().min(1)).optional();
 const lignes = z.array(z.string().trim().min(1).max(220)).max(8);
 
+/** Valide une URL http(s) pour GIF (même logique que videoUrl). */
+function urlGifValide(url: string): boolean {
+  if (url === '') return true;
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' || u.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
 export const exerciceSchema = z.object({
   id: z.string().regex(/^[a-z0-9_]+$/),
   nom: z.string().trim().min(2).max(80),
@@ -68,6 +79,7 @@ export const exerciceSchema = z.object({
   loadMode: z.enum(LOAD_MODES),
   unilateral: z.boolean(),
   videoUrl: z.string().max(500).refine(urlVideoValide, 'URL invalide').optional(),
+  gifUrl: z.string().max(500).refine(urlGifValide, 'URL GIF invalide').optional(),
   consignes: lignes,
   erreurs: lignes,
   variantes: z.object({ plusFacile: ids, plusDifficile: ids, confortArticulaire: ids, sansImpact: ids }),
