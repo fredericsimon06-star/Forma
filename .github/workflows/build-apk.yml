@@ -40,7 +40,8 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > android/forma-release.keystore
+          mkdir -p android/app
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/forma-release.keystore
 
       - name: Create keystore.properties
         env:
@@ -49,7 +50,7 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           cat <<EOF > android/keystore.properties
-          storeFile=forma-release.keystore
+          storeFile=../app/forma-release.keystore
           storePassword=$KEYSTORE_PASSWORD
           keyAlias=$KEY_ALIAS
           keyPassword=$KEY_PASSWORD
