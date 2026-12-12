@@ -126,12 +126,16 @@ export async function analyserSeance(session: WorkoutSession, _profile: Profile,
 export async function enregistrerSeance(session: WorkoutSession): Promise<void> {
   const db = new TrackerDB();
   for (const item of session.items) {
-    await db.exercices.add({
-      exerciseId: item.exerciseId,
-      sessionId: session.id,
-      date: new Date().toISOString(),
-      sets: item.sets.map((s) => ({ reps: s.reps || 0, weight: s.chargeKg || 0, done: s.done || false })),
-    });
+    // Prendre la dernière série terminée (ou la première si aucune terminée)
+    const lastSet = item.sets[item.sets.length - 1] || item.sets[0];
+    if (lastSet) {
+      await db.exercices.add({
+        exerciseId: item.exerciseId,
+        sessionId: session.id,
+        date: new Date().toISOString(),
+        sets: [{ reps: lastSet.reps || 0, weight: lastSet.chargeKg || 0, done: lastSet.done || false }],
+      });
+    }
   }
 }
 
@@ -147,13 +151,25 @@ export async function calculerProgressionHebdomadaire(exerciseId: string): Promi
     return { volume: 0, lastWeek: 0, trend: 'stable' };
   }
 
-  const lastWeek = logs[logs.length - 2];
+  // Grouper par semaine (7 jours)
   const thisWeek = logs[logs.length - 1];
-  if (!lastWeek || !thisWeek) {
-    return { volume: 0, lastWeek: 0, trend: 'stable' };
-  }
-  const volumeLast = lastWeek.sets.reduce((sum, s) => sum + (s.reps * s.weight), 0);
-  const volumeThis = thisWeek.sets.reduce((sum, s) => sum + (s.reps * s.weight), 0);
+  const volumeThis = thisWeek
+    ? thisWeek.sets.reduce((sum, s) => sum + (s.reps * s.weight), 0)
+    : 0;
+
+  // Trouver le volume de la semaine précédente (7 jours avant)
+  const weekAgo = new Date();
+  weekAgo.setDate(weekAgo.getDate() - 7);
+
+  const lastWeekLogs = logs.filter(log => {
+    const logDate = new Date(log.date);
+    return logDate < weekAgo;
+  });
+
+  const lastWeek = lastWeekLogs[lastWeekLogs.length - 1];
+  const volumeLast = lastWeek
+    ? lastWeek.sets.reduce((sum, s) => sum + (s.reps * s.weight), 0)
+    : 0;
 
   return {
     volume: volumeThis,

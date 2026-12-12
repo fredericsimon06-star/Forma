@@ -11,6 +11,7 @@ export const fr = {
     down: 'En baisse',
     stable: 'Stable',
     stagnation: 'Stagnation détectée',
+      stagnationAdvice: (nom: string) => `Stagnation détectée pour ${nom}. Envisagez d'augmenter les répétitions ou d'ajouter 2-5kg.`,
     nextWeight: 'Prochain poids',
     nextReps: 'Prochaines répétitions',
     reason: 'Raison',

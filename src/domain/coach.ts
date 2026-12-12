@@ -137,15 +137,24 @@ export async function afficherConseilsDansSeance(sessionId: string, profile: Pro
   const sessionLogs = await db.exercices
     .where('sessionId')
     .equals(sessionId)
-    .toArray();
+    .sortBy('date');
 
-  if (sessionLogs.length === 0 || !sessionLogs[0]) return [];
+  if (sessionLogs.length === 0) return [];
 
-  // Reconstituer une session à partir des logs
+  // Reconstituer une session à partir des logs (uniquement un log par exercice)
+  const exerciseLogs = new Map<string, (typeof sessionLogs)[0]>();
+  for (const log of sessionLogs) {
+    if (!exerciseLogs.has(log.exerciseId)) {
+      exerciseLogs.set(log.exerciseId, log);
+    }
+  }
+
+  const firstLog = sessionLogs[0]!; // Existe car length > 0
+
   const reconstructedSession: WorkoutSession = {
     id: sessionId,
-    date: sessionLogs[0].date,
-    items: sessionLogs.map(log => ({
+    date: firstLog.date,
+    items: Array.from(exerciseLogs.values()).map(log => ({
       exerciseId: log.exerciseId,
       sets: log.sets.map(s => ({
         reps: s.reps,
