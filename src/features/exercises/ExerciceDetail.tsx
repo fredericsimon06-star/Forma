@@ -7,6 +7,7 @@ import { libelleMouvement, libelleMuscle } from '@/i18n/libelles';
 import { ExerciceUtiliseError, useBibliotheque, useCatalogue } from '@/stores/bibliotheque';
 import { EnTete } from '@/ui/EnTete';
 import { PastilleMateriel } from '@/ui/PastilleMateriel';
+import { AnimationExercice } from '@/ui/AnimationExercice';
 
 const TYPES = ['plusFacile', 'plusDifficile', 'confortArticulaire', 'sansImpact'] as const;
 
@@ -127,6 +128,8 @@ export function ExerciceDetail() {
           </ul>
         </>
       )}
+      {e.gifUrl && <AnimationExercice gifUrl={e.gifUrl} nom={e.nom} />}
+
       {variantes.length > 0 && (
         <>
           <h2 className="mb-2 font-titre text-3xl font-extrabold uppercase italic">{t.variantes}</h2>

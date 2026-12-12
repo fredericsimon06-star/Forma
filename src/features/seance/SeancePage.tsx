@@ -7,6 +7,7 @@ import { useSeanceEnCours } from '@/stores/seance';
 import { adapterSeance } from '@/domain/adaptation';
 import { EnTete } from '@/ui/EnTete';
 import { IconeSeance } from '@/ui/Icones';
+import { AnimationExercice } from '@/ui/AnimationExercice';
 
 export function SeancePage() {
   const navigate = useNavigate();
@@ -62,11 +63,16 @@ export function SeancePage() {
 
       {items.map((item, exIdx) => {
         const exInfo = catalogue[item.exerciseId];
+        // Déterminer si c'est l'exercice actif (premier avec une série non faite)
+        const estActif = item.sets.some((s) => !s.done);
         return (
           <div key={item.exerciseId + exIdx} className="carte flex flex-col gap-4">
             <h3 className="font-titre text-xl font-bold uppercase tracking-wide">
               {exInfo?.nom ?? item.exerciseId}
             </h3>
+            {estActif && exInfo?.gifUrl && (
+              <AnimationExercice gifUrl={exInfo.gifUrl} nom={exInfo.nom} />
+            )}
             <div className="flex flex-col gap-2">
               {item.sets.map((set, setIdx) => (
                 <div key={setIdx} className="flex items-center gap-2 bg-texte/5 p-2 rounded-forma">

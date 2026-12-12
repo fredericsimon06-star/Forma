@@ -97,6 +97,7 @@ export const fr = {
     annuler: 'Annuler',
     ajouterSerie: 'Ajouter une série',
     supprimerSerie: 'Supprimer cette série',
+    animation: 'Animation du mouvement',
     charges: {
       par_main: 'Charge par main (kg)',
       totale: 'Charge totale (kg)',
@@ -485,6 +486,7 @@ export const fr = {
       enregistre: 'Enregistré',
       erreurVideo: 'Ce lien n’est pas valide : utilise une adresse qui commence par http:// ou https://.',
       erreurNote: 'La note est trop longue.',
+      animation: 'Animation',
       supprimer: 'Supprimer cet exercice',
       confirmer: 'Confirmer la suppression',
       annuler: 'Annuler',
