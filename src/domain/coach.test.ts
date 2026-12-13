@@ -1,5 +1,4 @@
 import { exerciceLogSchema, progressionSuggestionSchema } from './tracker';
-import type { Exercise } from './types';
 
 describe('coach - schemas', () => {
   describe('exerciceLogSchema', () => {
