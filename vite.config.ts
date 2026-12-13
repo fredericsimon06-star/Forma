@@ -22,8 +22,14 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'FORMA', short_name: 'FORMA', lang: 'fr', start_url: '/', scope: '/', display: 'standalone',
-        background_color: '#F2F0EA', theme_color: '#0E1A16',
+        name: 'FORMA',
+        short_name: 'FORMA',
+        lang: 'fr',
+        start_url: '/',
+        scope: '/',
+        display: 'standalone',
+        background_color: '#F2F0EA',
+        theme_color: '#0E1A16',
         description: 'Suivi de musculation et de nutrition, gratuit et hors ligne.',
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },
@@ -31,12 +37,10 @@ export default defineConfig({
     }),
   ],
   build: { target: 'es2022' },
-}));
-
-/// <reference types="vitest" />
-const testConfig = {
-  environment: 'jsdom',
-  globals: true,
-  setupFiles: ['./src/test-setup.ts'],
-  include: ['src/**/*.test.{ts,tsx}'],
-};
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: ['./src/test-setup.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
+  },
+});
