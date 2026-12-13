@@ -51,19 +51,6 @@ describe('coach - schemas', () => {
 
 // Test de la logique métier pure (sans IndexedDB)
 describe('coach - logique métier', () => {
-  const mockExercise: Exercise = {
-    id: 'squat_1',
-    nom: 'Squat',
-    equipment: 'poids_du_corps',
-    loadMode: 'reps_seules',
-    unilateral: false,
-    mouvement: 'squat',
-    muscles: ['quadriceps', 'fessiers'],
-    variantes: {},
-    consignes: ['Descendre jusqu\'aux fessiers', 'Pousser par les talons'],
-    erreurs: [],
-  };
-
   // Test de la logique de calcul du volume
   function calculerVolume(sets: { reps: number; weight: number }[]): number {
     return sets.reduce((sum, s) => sum + (s.reps * s.weight), 0);
