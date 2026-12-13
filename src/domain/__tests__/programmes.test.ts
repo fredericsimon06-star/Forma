@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { genererProgrammeAvecExercices, type Catalogue } from '../programmes';
-import type { Disponibilite } from '../types';
+import type { Disponibilite } from '../disponibilite';
 import catalogueData from '../../data/seed/exercices.json';
 
 // Convertir le catalogue JSON en type Catalogue
