@@ -113,7 +113,7 @@ function Formulaire({ initial, nouveau }: { initial: Programme; nouveau: boolean
       setP(nouveauProg);
       setS(0);
       setErreur(null);
-    } catch (e) {
+    } catch {
       setErreur(t.erreurGenerique);
     }
   }

@@ -134,6 +134,6 @@ describe('genererProgrammeAvecExercices', () => {
     );
 
     // Ne pas lever d'erreur signifie que le programme est valide
-    expect(() => validerProgramme(programme as unknown as any, catalogue)).not.toThrow();
+    expect(() => validerProgramme(programme, catalogue)).not.toThrow();
   });
 });

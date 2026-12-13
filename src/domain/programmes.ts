@@ -183,7 +183,7 @@ export function genererProgrammeAvecExercices(
 
     // Priorité aux mouvements de l'objectif
     if (mouvements.includes(ex.mouvement)) {
-      score += 10 - mouvements.indexOf(ex.mouvement as any);
+      score += 10 - mouvements.indexOf(ex.mouvement);
     }
 
     // Niveau : les débutants ont besoin d'exercices moins techniques
@@ -211,16 +211,18 @@ export function genererProgrammeAvecExercices(
   // Trier par score décroissant et prendre les meilleurs
   const meilleurs = scores.sort((a, b) => b.score - a.score).map((s) => s.ex);
 
-  // Nombre d'exercices à sélectionner (3-4 par séance, 1 séance par jour)
-  const nbExercices = Math.max(jours * 3, 12);
+  // Nombre d'exercices à sélectionner (4 par séance, 1 séance par jour)
+  const nbExercices = jours * 4;
   const exercicesSelectionnes = meilleurs.slice(0, nbExercices);
 
   // Créer les séances en répartissant les exercices
   const seances: SeanceProgramme[] = [];
   const mots = ['push', 'pull', 'legs', 'upper', 'lower'] as const;
+  type MotSeance = (typeof mots)[number];
 
   for (let i = 0; i < jours; i++) {
     const exercicesDeSeance = exercicesSelectionnes.slice(i * 4, (i + 1) * 4);
+    // Compléter si pas assez d'exercices (dernière séance)
     if (exercicesDeSeance.length === 0) break;
 
     const items = exercicesDeSeance.map((ex) => ({
@@ -232,7 +234,7 @@ export function genererProgrammeAvecExercices(
     }));
 
     seances.push({
-      id: mots[i as any] ?? `S${i + 1}`,
+      id: (mots[i] as MotSeance | undefined) ?? `S${i + 1}`,
       nom: `Séance ${i + 1}`,
       items,
     });

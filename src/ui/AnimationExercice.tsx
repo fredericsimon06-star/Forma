@@ -1,14 +1,24 @@
 import { fr } from '@/i18n/fr';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 interface Props {
   gifUrl: string;
   nom: string;
 }
 
+/** Animation GIF avec fallback local rapide (CDN gymvisual inaccessible). */
 export function AnimationExercice({ gifUrl, nom }: Props) {
   const [imageError, setImageError] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
+
+  // Fallback local après 3s si CDN ne répond pas (évite l'attente bloquante)
+  useEffect(() => {
+    timeoutRef.current = setTimeout(() => {
+      if (isLoading) setImageError(true);
+    }, 3000);
+    return () => clearTimeout(timeoutRef.current);
+  }, [isLoading]);
 
   return (
     <div className="carte mb-4 relative aspect-video overflow-hidden rounded-xl bg-texte/5">
@@ -19,7 +29,10 @@ export function AnimationExercice({ gifUrl, nom }: Props) {
           className={`w-full h-full object-cover ${isLoading ? 'opacity-50' : 'opacity-100'} transition-opacity duration-300`}
           loading="lazy"
           onError={() => setImageError(true)}
-          onLoad={() => setIsLoading(false)}
+          onLoad={() => {
+            setIsLoading(false);
+            clearTimeout(timeoutRef.current);
+          }}
         />
       )}
       {imageError && (
