@@ -27,6 +27,7 @@ import type { Exercise, Level, Objectif, Programme, SessionTemplateItem } from '
 import type { Disponibilite } from '@/domain/disponibilite';
 import { fr } from '@/i18n/fr';
 import { useBibliotheque, useCatalogue } from '@/stores/bibliotheque';
+import { useProfil } from '@/stores/profile';
 import { EnTete } from '@/ui/EnTete';
 import { LigneEditable } from './LigneEditable';
 import { SelecteurExercice } from './SelecteurExercice';
@@ -61,6 +62,7 @@ function Formulaire({ initial, nouveau }: { initial: Programme; nouveau: boolean
   const navigate = useNavigate();
   const catalogue = useCatalogue();
   const enregistrer = useBibliotheque((s) => s.enregistrerProgramme);
+  const profil = useProfil((s) => s.profil);
   const [p, setP] = useState<Programme>(initial);
   const [jours, setJours] = useState(initial.joursMin);
   const [s, setS] = useState(0);
@@ -93,8 +95,13 @@ function Formulaire({ initial, nouveau }: { initial: Programme; nouveau: boolean
 
   async function genererAutomatiquement() {
     try {
+      if (!profil) {
+        setErreur(t.erreurProfilManquant);
+        return;
+      }
       const materiel: Disponibilite = {
-        materiel: ['poids_du_corps', 'halteres'] as const,
+        materiel: profil.materiel.length > 0 ? profil.materiel : ['poids_du_corps'] as const,
+        accessoires: profil.accessoires,
       };
       const nouveauProg = nouveauProgrammeAVecExercices(
         p.objectifs[0]!,
