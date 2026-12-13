@@ -1,8 +1,7 @@
-import { z } from 'zod';
 import { exerciceLogSchema, progressionSuggestionSchema } from './tracker';
-import type { WorkoutSession, Exercise, Profile } from './types';
+import type { Exercise } from './types';
 
-describe('tracker - schemas', () => {
+describe('coach - schemas', () => {
   describe('exerciceLogSchema', () => {
     it('valide un log d\'exercice valide', () => {
       const data = {
@@ -51,29 +50,19 @@ describe('tracker - schemas', () => {
 });
 
 // Test de la logique métier pure (sans IndexedDB)
-describe('tracker - logique métier', () => {
+describe('coach - logique métier', () => {
   const mockExercise: Exercise = {
     id: 'squat_1',
     nom: 'Squat',
-    materiel: ['poids_du_corps', 'haltteres'],
+    equipment: 'poids_du_corps',
+    loadMode: 'reps_seules',
+    unilateral: false,
     mouvement: 'squat',
     muscles: ['quadriceps', 'fessiers'],
     variantes: {},
     consignes: ['Descendre jusqu\'aux fessiers', 'Pousser par les talons'],
     erreurs: [],
   };
-
-  const mockProfile: Profile = {
-    id: 'p1',
-    anneeNaissance: 1990,
-    objectif: 'prise_de_muscle',
-    niveau: 'debutant',
-    materiel: ['poids_du_corps', 'haltteres'],
-    frequence: 3,
-    duree: 45,
-  };
-
-  const catalogue = { squat_1: mockExercise };
 
   // Test de la logique de calcul du volume
   function calculerVolume(sets: { reps: number; weight: number }[]): number {

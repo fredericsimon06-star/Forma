@@ -1,6 +1,4 @@
-import { z } from 'zod';
 import { exerciceLogSchema, progressionSuggestionSchema } from './tracker';
-import type { WorkoutSession, Exercise, Profile } from './types';
 
 describe('tracker - schemas', () => {
   describe('exerciceLogSchema', () => {
