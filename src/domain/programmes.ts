@@ -223,7 +223,7 @@ export function genererProgrammeAvecExercices(
     const exercicesDeSeance = exercicesSelectionnes.slice(i * 4, (i + 1) * 4);
     if (exercicesDeSeance.length === 0) break;
 
-    const items = exercicesDeSeance.map((ex, idx) => ({
+    const items = exercicesDeSeance.map((ex) => ({
       exerciseId: ex.id,
       series: niveau === 'debutant' ? 3 : niveau === 'intermediaire' ? 3 : 4,
       repsMin: niveau === 'debutant' ? 12 : niveau === 'intermediaire' ? 10 : 8,

@@ -3,7 +3,6 @@ import { fr } from '@/i18n/fr';
 import { EnTete } from '@/ui/EnTete';
 import { IconeNutrition } from '@/ui/Icones';
 import { useAliments, useRepas, useObjectifsNutrition, useCatalogueAliments, TYPES_REPAS } from '@/stores/nutrition';
-import { calculerObjectifsNutrition } from '@/domain/nutrition';
 import { calculerMacrosRepas, calculerTotauxQuotidiens, pourcentageAtteinte, categoriserProgression } from '@/domain/nutrition';
 import type { Repas } from '@/domain/types';
 

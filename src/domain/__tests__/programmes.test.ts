@@ -1,13 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { genererProgrammeAvecExercices, type Catalogue } from '../programmes';
-import type { Programme } from '../types';
 import type { Disponibilite } from '../disponibilite';
 import catalogueData from '../../data/seed/exercices.json';
 
 // Convertir le catalogue JSON en type Catalogue
 const catalogue: Catalogue = Object.fromEntries(
-  catalogueData.map((e: { id: string; [key: string]: unknown }) => [e.id, e]),
-) as Catalogue;
+  catalogueData.map((e: Record<string, unknown>) => [e.id as string, e]),
+) as unknown as Catalogue;
 
 // Helper pour créer un Disponibilite
 function materiel(...equipments: ('poids_du_corps' | 'halteres' | 'elastique' | 'barre' | 'machine' | 'lest')[]): Disponibilite {
@@ -119,7 +118,7 @@ describe('genererProgrammeAvecExercices', () => {
     const tousLesExercices = programme.seances.flatMap((s) => s.items.map((i) => catalogue[i.exerciseId]));
 
     // Vérifier qu'on a des exercices de différents mouvements
-    const mouvements = new Set(tousLesExercices.map((e) => e.mouvement));
+    const mouvements = new Set(tousLesExercices.map((e) => e.mouvement) as string[]);
     expect(mouvements.size).toBeGreaterThan(1);
   });
 

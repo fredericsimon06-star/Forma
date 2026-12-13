@@ -31,8 +31,12 @@ export default defineConfig({
     }),
   ],
   build: { target: 'es2022' },
-  test: {
-    environment: 'jsdom', globals: true, setupFiles: ['./src/test-setup.ts'],
-    include: ['src/**/*.test.{ts,tsx}'],
-  },
-});
+}));
+
+/// <reference types="vitest" />
+const testConfig = {
+  environment: 'jsdom',
+  globals: true,
+  setupFiles: ['./src/test-setup.ts'],
+  include: ['src/**/*.test.{ts,tsx}'],
+};
