@@ -523,6 +523,7 @@ export const fr = {
       erreurVideo: 'Ce lien n’est pas valide : utilise une adresse qui commence par http:// ou https://.',
       erreurNote: 'La note est trop longue.',
       animation: 'Animation',
+      animationIndisponible: 'Animation non disponible pour cet exercice.',
       supprimer: 'Supprimer cet exercice',
       confirmer: 'Confirmer la suppression',
       annuler: 'Annuler',
