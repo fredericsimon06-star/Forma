@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { genererProgrammeAvecExercices, type Catalogue } from '../programmes';
-import type { Disponibilite, Exercise } from '../types';
+import type { Disponibilite } from '../types';
 import catalogueData from '../../data/seed/exercices.json';
 
 // Convertir le catalogue JSON en type Catalogue
@@ -115,10 +115,10 @@ describe('genererProgrammeAvecExercices', () => {
       catalogue,
     );
 
-    const tousLesExercices = programme.seances.flatMap((s) => s.items.map((i) => catalogue[i.exerciseId])).filter((e): e is Exercise => e !== undefined);
+    const tousLesExercices = programme.seances.flatMap((s) => s.items.map((i) => catalogue[i.exerciseId]));
 
     // Vérifier qu'on a des exercices de différents mouvements
-    const mouvements = new Set(tousLesExercices.map((e) => e.mouvement));
+    const mouvements = new Set(tousLesExercices.map((e) => e?.mouvement).filter((m): m is string => m !== undefined));
     expect(mouvements.size).toBeGreaterThan(1);
   });
 
