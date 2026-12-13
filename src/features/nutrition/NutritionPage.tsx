@@ -3,6 +3,7 @@ import { fr } from '@/i18n/fr';
 import { EnTete } from '@/ui/EnTete';
 import { IconeNutrition } from '@/ui/Icones';
 import { useAliments, useRepas, useObjectifsNutrition, useCatalogueAliments, TYPES_REPAS } from '@/stores/nutrition';
+import { calculerObjectifsNutrition } from '@/domain/nutrition';
 import { calculerMacrosRepas, calculerTotauxQuotidiens, pourcentageAtteinte, categoriserProgression } from '@/domain/nutrition';
 import type { Repas } from '@/domain/types';
 
@@ -14,6 +15,7 @@ export function NutritionPage() {
   const repasParDate = useRepas(s => s.repasParDate);
   const chargerRepas = useRepas(s => s.charger);
   const objectifs = useObjectifsNutrition(s => s.objectifs);
+  const erreurObjectifs = useObjectifsNutrition(s => s.erreur);
   const chargerObjectifs = useObjectifsNutrition(s => s.charger);
   const catalogue = useCatalogueAliments();
   const [dateSelectionnee, setDateSelectionnee] = useState(AUJOURDHUI);
@@ -60,15 +62,20 @@ export function NutritionPage() {
 
   const handleCalculerObjectifs = async (e: React.FormEvent) => {
     e.preventDefault();
-    const { objectifs, calculerEtSauver } = useObjectifsNutrition.getState();
-    if (!objectifs) return;
-    await calculerEtSauver(
-      Number(formObjectifs.poidsKg),
-      Number(formObjectifs.tailleCm),
-      formObjectifs.sexe,
-      formObjectifs.activite
-    );
-    setAfficherFormulaireObjectifs(false);
+    // Validation côté client avant soumission
+    const poids = Number(formObjectifs.poidsKg);
+    const taille = Number(formObjectifs.tailleCm);
+    if (!poids || poids < 30 || poids > 300) return;
+    if (!taille || taille < 100 || taille > 250) return;
+
+    const { calculerEtSauver } = useObjectifsNutrition.getState();
+    try {
+      await calculerEtSauver(poids, taille, formObjectifs.sexe, formObjectifs.activite);
+      setAfficherFormulaireObjectifs(false);
+    } catch (err) {
+      console.error('Erreur calcul objectifs:', err);
+      // L'erreur est affichée par le store via le composant qui l'utilise
+    }
   };
 
   return (
@@ -106,6 +113,11 @@ export function NutritionPage() {
       {afficherFormulaireObjectifs && (
         <div className="carte p-4 space-y-4">
           <h3 className="font-titre text-lg font-bold uppercase">{fr.nutrition.objectifs.titre}</h3>
+          {erreurObjectifs && (
+            <div className="carte border-danger p-3 text-sm text-danger" role="alert">
+              {erreurObjectifs}
+            </div>
+          )}
           <form onSubmit={handleCalculerObjectifs} className="grid gap-4 md:grid-cols-2">
             <div>
               <label className="block text-sm font-medium mb-1">{fr.nutrition.objectifs.poids}</label>

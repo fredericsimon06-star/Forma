@@ -5,7 +5,7 @@ import { construireCatalogue } from '@/data/catalogue';
 import type { FichePerso } from '@/data/db';
 import { EXERCICES_SEED, PROGRAMMES_SEED } from '@/data/seed';
 import { construireExercicePerso, nouvelId, type BrouillonExercice } from '@/domain/exercices';
-import { dupliquerProgramme, validerProgramme } from '@/domain/programmes';
+import { dupliquerProgramme, validerProgramme, type Catalogue } from '@/domain/programmes';
 import type { Exercise, Programme } from '@/domain/types';
 
 /** Levée quand on supprime un exercice encore utilisé par un programme personnalisé. */
@@ -108,7 +108,7 @@ export const useBibliotheque = create<State>((set, get) => ({
 }));
 
 /** Catalogue d'exercices (seed + perso + liens vidéo), recalculé seulement quand les données changent. */
-export function useCatalogue(): Record<string, Exercise> {
+export function useCatalogue(): Catalogue {
   const exercicesPerso = useBibliotheque((s) => s.exercicesPerso);
   const fiches = useBibliotheque((s) => s.fiches);
   return useMemo(() => construireCatalogue(EXERCICES_SEED, exercicesPerso, fiches), [exercicesPerso, fiches]);

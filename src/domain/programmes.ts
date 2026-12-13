@@ -6,7 +6,7 @@ import { ACCESSOIRES_LISTE, EQUIPEMENTS } from './exercices';
 import { OBJECTIFS, NIVEAUX } from './onboarding';
 import type { Accessoire, Equipment, Exercise, Level, Objectif, Programme, SeanceProgramme } from './types';
 
-type Catalogue = Readonly<Record<string, Exercise>>;
+export type Catalogue = Readonly<Record<string, Exercise>>;
 
 /** Un programme se joue en cycles de 4 semaines, répétables. */
 export const CYCLE_SEMAINES = 4;
@@ -147,4 +147,121 @@ export function planifierCycle(p: Programme, jours: number): SeanceProgramme[][]
 /** Copie indépendante, éditable : nouvel identifiant, marquée « personnalisé ». */
 export function dupliquerProgramme(p: Programme, id: string, nom?: string): Programme {
   return { ...structuredClone(p), id, nom: nom ?? `${p.nom} (copie)`, personnalise: true };
+}
+
+/**
+ * Génère un programme avec des exercices à partir du catalogue.
+ * - Sélectionne les exercices correspondant à l'objectif et au niveau
+ * - Filtre par matériel disponible
+ * - Répartit les exercices en séances de 3-5 exercices chacune
+ */
+export function genererProgrammeAvecExercices(
+  objectif: Objectif,
+  niveau: Level,
+  jours: number,
+  materiel: Disponibilite,
+  catalogue: Catalogue,
+): Programme {
+  // Mapping des objectifs vers les mouvements prioritaires
+  const mouvementsParObjectif: Record<Objectif, string[]> = {
+    prise_de_muscle: ['squat', 'fente', 'poussee_horizontale', 'poussee_verticale', 'tirage_horizontal', 'flexion_coude', 'extension_coude'],
+    seche: ['squat', 'fente', 'poussee_horizontale', 'pompes', 'pompes_genoux', 'mountain_climbers', 'conditioning'],
+    force: ['squat', 'fente', 'poussee_verticale', 'poussee_horizontale', 'tirage_vertical', 'tirage_horizontal', 'tirage_horizontal'],
+    remise_en_forme: ['squat', 'pompes', 'fentes_arriere', 'planche', 'mountain_climbers', 'conditioning'],
+  };
+
+  // Filtrer les exercices disponibles
+  const exercicesDisponibles = Object.values(catalogue).filter((ex) => exerciceDisponible(ex, materiel));
+
+  // Sélectionner les mouvements prioritaires pour l'objectif
+  const mouvements = mouvementsParObjectif[objectif];
+
+  // Classer les exercices par pertinence pour l'objectif et le niveau
+  const scores = exercicesDisponibles.map((ex) => {
+    // Score basé sur le mouvement et l'équipement
+    let score = 0;
+
+    // Priorité aux mouvements de l'objectif
+    if (mouvements.includes(ex.mouvement)) {
+      score += 10 - mouvements.indexOf(ex.mouvement as any);
+    }
+
+    // Niveau : les débutants ont besoin d'exercices moins techniques
+    if (niveau === 'debutant') {
+      // Préférer les variantes poids du corps sans accessoires
+      if (ex.equipment === 'poids_du_corps') score += 5;
+      if (!ex.unilateral) score += 3;
+      if (!ex.accessoires?.length) score += 2;
+    } else if (niveau === 'intermediaire') {
+      // Mix de matériaux mais accessibles
+      if (ex.equipment === 'poids_du_corps' || ex.equipment === 'halteres' || ex.equipment === 'elastique') {
+        score += 3;
+      }
+    } else {
+      // Confirme peut utiliser tout le matériel
+      score += 1;
+    }
+
+    // Bonus pour impact élevé si objectif seche
+    if (objectif === 'seche' && ex.impact === 'eleve') score += 3;
+
+    return { ex, score };
+  });
+
+  // Trier par score décroissant et prendre les meilleurs
+  const meilleurs = scores.sort((a, b) => b.score - a.score).map((s) => s.ex);
+
+  // Nombre d'exercices à sélectionner (3-4 par séance, 1 séance par jour)
+  const nbExercices = Math.max(jours * 3, 12);
+  const exercicesSelectionnes = meilleurs.slice(0, nbExercices);
+
+  // Créer les séances en répartissant les exercices
+  const seances: SeanceProgramme[] = [];
+  const mots = ['push', 'pull', 'legs', 'upper', 'lower'] as const;
+
+  for (let i = 0; i < jours; i++) {
+    const exercicesDeSeance = exercicesSelectionnes.slice(i * 4, (i + 1) * 4);
+    if (exercicesDeSeance.length === 0) break;
+
+    const items = exercicesDeSeance.map((ex, idx) => ({
+      exerciseId: ex.id,
+      series: niveau === 'debutant' ? 3 : niveau === 'intermediaire' ? 3 : 4,
+      repsMin: niveau === 'debutant' ? 12 : niveau === 'intermediaire' ? 10 : 8,
+      repsMax: niveau === 'debutant' ? 15 : niveau === 'intermediaire' ? 15 : 12,
+      reposS: 60,
+    }));
+
+    seances.push({
+      id: mots[i as any] ?? `S${i + 1}`,
+      nom: `Séance ${i + 1}`,
+      items,
+    });
+  }
+
+  // Si pas assez de séances, ajouter une de base
+  if (seances.length === 0 && exercicesSelectionnes.length > 0) {
+    seances.push({
+      id: 'A',
+      nom: 'Séance A',
+      items: exercicesSelectionnes.slice(0, 4).map((ex) => ({
+        exerciseId: ex.id,
+        series: 3,
+        repsMin: 12,
+        repsMax: 15,
+        reposS: 60,
+      })),
+    });
+  }
+
+  return {
+    id: `auto_${Date.now()}`,
+    nom: `Programme ${objectif.replace('_', ' ')} ${niveau}`,
+    description: `Programme généré automatiquement pour ${objectif.replace('_', ' ')}. Adapté au niveau ${niveau}.`,
+    objectifs: [objectif],
+    niveaux: [niveau],
+    joursMin: jours,
+    joursMax: jours,
+    seances,
+    personnalise: true,
+  };
 }

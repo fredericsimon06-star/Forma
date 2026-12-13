@@ -54,28 +54,45 @@ export const useRepas = create<RepasState>((set, get) => ({
 
 interface ObjectifsNutritionState {
   objectifs?: ObjectifsNutrition;
+  erreur?: string;
   charger: (repo?: NutritionRepository) => Promise<void>;
   calculerEtSauver: (poidsKg: number, tailleCm: number, sexe: 'H' | 'F', pal?: 'sedentaire' | 'leger' | 'modere' | 'intense' | 'tres_intense', repo?: NutritionRepository) => Promise<void>;
   sauver: (objectifs: ObjectifsNutrition, repo?: NutritionRepository) => Promise<void>;
+  effacerErreur: () => void;
 }
 
 export const useObjectifsNutrition = create<ObjectifsNutritionState>((set) => ({
   objectifs: undefined,
+  erreur: undefined,
   charger: async (repo = nutritionRepository) => {
     const objectifs = await repo.getObjectifs();
-    set({ objectifs });
+    set({ objectifs, erreur: undefined });
   },
   calculerEtSauver: async (poidsKg, tailleCm, sexe, pal = 'modere', repo = nutritionRepository) => {
+    set({ erreur: undefined });
     const profil = useProfil.getState().profil;
-    if (!profil) throw new Error('Profil non chargé');
+    if (!profil) {
+      set({ erreur: 'Profil non chargé. Veuillez compléter l\'onboarding.' });
+      throw new Error('Profil non chargé');
+    }
+    // Validation des paramètres
+    if (poidsKg < 30 || poidsKg > 300) {
+      set({ erreur: 'Poids invalide (30-300 kg)' });
+      throw new Error('Poids invalide');
+    }
+    if (tailleCm < 100 || tailleCm > 250) {
+      set({ erreur: 'Taille invalide (100-250 cm)' });
+      throw new Error('Taille invalide');
+    }
     const objectifs = calculerObjectifsNutrition(profil, poidsKg, tailleCm, sexe, pal);
     await repo.saveObjectifs(objectifs);
-    set({ objectifs });
+    set({ objectifs, erreur: undefined });
   },
   sauver: async (objectifs, repo = nutritionRepository) => {
     await repo.saveObjectifs(objectifs);
-    set({ objectifs });
+    set({ objectifs, erreur: undefined });
   },
+  effacerErreur: () => set({ erreur: undefined }),
 }));
 
 // Catalogue d'aliments combiné (seed + perso) pour calculs

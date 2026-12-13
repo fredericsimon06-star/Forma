@@ -477,6 +477,9 @@ export const fr = {
       erreurSeanceVide: 'Chaque séance doit contenir au moins un exercice.',
       erreurGenerique: 'Impossible d’enregistrer : vérifie les valeurs saisies.',
       nomParDefaut: 'Mon programme',
+      genererAuto: 'Générer automatiquement',
+      genererAutoConfirmer: 'Générer les exercices automatiquement avec ton objectif, niveau et matériel ?',
+      genererAutoSuccess: 'Programme généré avec succès !',
     },
   },
   exercices: {

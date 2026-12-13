@@ -22,7 +22,9 @@ import {
 } from '@/domain/editeur';
 import { nouvelId } from '@/domain/exercices';
 import { NIVEAUX, OBJECTIFS } from '@/domain/onboarding';
+import { genererProgrammeAvecExercices, type Catalogue } from '@/domain/programmes';
 import type { Exercise, Level, Objectif, Programme, SessionTemplateItem } from '@/domain/types';
+import type { Disponibilite } from '@/domain/disponibilite';
 import { fr } from '@/i18n/fr';
 import { useBibliotheque, useCatalogue } from '@/stores/bibliotheque';
 import { EnTete } from '@/ui/EnTete';
@@ -41,6 +43,20 @@ const nouveauProgramme = (): Programme => ({
   personnalise: true,
 });
 
+/**
+ * Crée un nouveau programme avec des exercices générés automatiquement
+ * basé sur l'objectif, le niveau et le matériel choisis.
+ */
+function nouveauProgrammeAVecExercices(
+  objectif: Objectif,
+  niveau: Level,
+  jours: number,
+  materiel: Disponibilite,
+  catalogue: Catalogue,
+): Programme {
+  return genererProgrammeAvecExercices(objectif, niveau, jours, materiel, catalogue);
+}
+
 function Formulaire({ initial, nouveau }: { initial: Programme; nouveau: boolean }) {
   const navigate = useNavigate();
   const catalogue = useCatalogue();
@@ -50,6 +66,7 @@ function Formulaire({ initial, nouveau }: { initial: Programme; nouveau: boolean
   const [s, setS] = useState(0);
   const [selecteur, setSelecteur] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
+  const [confirmerGeneration, setConfirmerGeneration] = useState(false);
   const t = fr.programmes.editeur;
   const seance = p.seances[s] ?? p.seances[0]!;
   const sensors = useSensors(
@@ -70,6 +87,26 @@ function Formulaire({ initial, nouveau }: { initial: Programme; nouveau: boolean
       const saved = await enregistrer({ ...p, joursMin: jours, joursMax: jours });
       navigate(`/programmes/${saved.id}`, { replace: true });
     } catch {
+      setErreur(t.erreurGenerique);
+    }
+  }
+
+  async function genererAutomatiquement() {
+    try {
+      const materiel: Disponibilite = {
+        materiel: ['poids_du_corps', 'halteres'] as const,
+      };
+      const nouveauProg = nouveauProgrammeAVecExercices(
+        p.objectifs[0]!,
+        p.niveaux[0]!,
+        jours,
+        materiel,
+        catalogue
+      );
+      setP(nouveauProg);
+      setS(0);
+      setErreur(null);
+    } catch (e) {
       setErreur(t.erreurGenerique);
     }
   }
@@ -264,6 +301,36 @@ function Formulaire({ initial, nouveau }: { initial: Programme; nouveau: boolean
         </p>
       )}
       <div className="mt-5 grid gap-2">
+        {confirmerGeneration && (
+          <div className="carte mb-3 p-4">
+            <p>{t.genererAutoConfirmer}</p>
+            <div className="mt-2 flex gap-2">
+              <button
+                type="button"
+                className="btn-principal"
+                onClick={async () => {
+                  await genererAutomatiquement();
+                  setConfirmerGeneration(false);
+                }}
+              >
+                {t.genererAuto}
+              </button>
+              <button type="button" className="btn-secondaire" onClick={() => setConfirmerGeneration(false)}>
+                {t.annuler}
+              </button>
+            </div>
+          </div>
+        )}
+        {!confirmerGeneration && (
+          <button
+            type="button"
+            className="btn-secondaire"
+            onClick={() => setConfirmerGeneration(true)}
+            disabled={!nouveau}
+          >
+            {t.genererAuto}
+          </button>
+        )}
         <button type="button" className="btn-principal" onClick={() => void sauver()}>
           {t.enregistrer}
         </button>
